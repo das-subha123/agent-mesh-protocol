@@ -2,7 +2,25 @@
   "name": "@add-mesh/delegation",
   "version": "0.1.0",
   "description": "ADD Protocol Layer 2: attenuable capability delegation chains and invocation binding",
+  "keywords": [
+    "add-protocol",
+    "capabilities",
+    "delegation",
+    "macaroon",
+    "ucan",
+    "agents"
+  ],
   "license": "Apache-2.0",
+  "author": "das-subha123",
+  "homepage": "https://github.com/das-subha123/agent-mesh-protocol#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/das-subha123/agent-mesh-protocol.git",
+    "directory": "packages/delegation"
+  },
+  "bugs": {
+    "url": "https://github.com/das-subha123/agent-mesh-protocol/issues"
+  },
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -18,6 +36,9 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@add-mesh/core": "0.1.0",

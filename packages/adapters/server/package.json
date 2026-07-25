@@ -2,7 +2,24 @@
   "name": "@add-mesh/server",
   "version": "0.1.0",
   "description": "ADD Protocol provider-side middleware: verify delegation and invocation, acknowledge, and receipt",
+  "keywords": [
+    "add-protocol",
+    "middleware",
+    "express",
+    "asgi",
+    "agents"
+  ],
   "license": "Apache-2.0",
+  "author": "das-subha123",
+  "homepage": "https://github.com/das-subha123/agent-mesh-protocol#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/das-subha123/agent-mesh-protocol.git",
+    "directory": "packages/adapters/server"
+  },
+  "bugs": {
+    "url": "https://github.com/das-subha123/agent-mesh-protocol/issues"
+  },
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -18,6 +35,9 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@add-mesh/core": "0.1.0",

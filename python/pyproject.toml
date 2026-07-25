@@ -9,6 +9,10 @@ description = "ADD Protocol — an open discovery, delegation, and trust overlay
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
+# Ship the licence text in the distribution, not only in the metadata
+# header — a package that declares Apache-2.0 without carrying it is
+# harder to vendor and to audit.
+license-files = ["LICENSE"]
 keywords = ["agents", "protocol", "did", "ed25519", "delegation", "a2a", "mcp"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -21,6 +25,12 @@ classifiers = [
   "Topic :: Security :: Cryptography",
 ]
 dependencies = ["cryptography>=42"]
+
+[project.urls]
+Homepage = "https://github.com/das-subha123/agent-mesh-protocol"
+Repository = "https://github.com/das-subha123/agent-mesh-protocol"
+Issues = "https://github.com/das-subha123/agent-mesh-protocol/issues"
+Specification = "https://github.com/das-subha123/agent-mesh-protocol/tree/main/spec"
 
 [project.optional-dependencies]
 # langchain-core is here, not in dependencies: the adapter imports nothing from

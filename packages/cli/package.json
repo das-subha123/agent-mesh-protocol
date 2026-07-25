@@ -2,7 +2,23 @@
   "name": "@add-mesh/cli",
   "version": "0.1.0",
   "description": "ADD Protocol command line tool: identity scaffolding, envelope inspection, and a local mesh daemon",
+  "keywords": [
+    "add-protocol",
+    "cli",
+    "agents",
+    "did"
+  ],
   "license": "Apache-2.0",
+  "author": "das-subha123",
+  "homepage": "https://github.com/das-subha123/agent-mesh-protocol#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/das-subha123/agent-mesh-protocol.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/das-subha123/agent-mesh-protocol/issues"
+  },
   "type": "module",
   "bin": {
     "add-mesh": "./dist/src/bin.js"
@@ -21,6 +37,9 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@add-mesh/core": "0.1.0",

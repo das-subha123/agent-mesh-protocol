@@ -2,7 +2,24 @@
   "name": "@add-mesh/core",
   "version": "0.1.0",
   "description": "ADD Protocol core primitives: Ed25519 identity, did:key, JCS canonicalization, and signed envelopes",
+  "keywords": [
+    "add-protocol",
+    "did",
+    "ed25519",
+    "agents",
+    "signing"
+  ],
   "license": "Apache-2.0",
+  "author": "das-subha123",
+  "homepage": "https://github.com/das-subha123/agent-mesh-protocol#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/das-subha123/agent-mesh-protocol.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/das-subha123/agent-mesh-protocol/issues"
+  },
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -18,6 +35,9 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@noble/ed25519": "3.1.0",

@@ -2,7 +2,24 @@
   "name": "@add-mesh/manifest",
   "version": "0.1.0",
   "description": "ADD Protocol Layer 1 (Phase A): signed agent manifests, well-known/DNS resolution, and exact-match registries",
+  "keywords": [
+    "add-protocol",
+    "discovery",
+    "agent.json",
+    "did",
+    "agents"
+  ],
   "license": "Apache-2.0",
+  "author": "das-subha123",
+  "homepage": "https://github.com/das-subha123/agent-mesh-protocol#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/das-subha123/agent-mesh-protocol.git",
+    "directory": "packages/manifest"
+  },
+  "bugs": {
+    "url": "https://github.com/das-subha123/agent-mesh-protocol/issues"
+  },
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -18,6 +35,9 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@add-mesh/core": "0.1.0",

@@ -471,6 +471,17 @@ npm run demo      # the walkthrough on its own
 producing implementation's key and asserts the signatures are byte-identical,
 rather than merely that each side accepts the other's output.
 
+## Security
+
+[`docs/SECURITY_SPEC.md`](docs/SECURITY_SPEC.md) is the threat model and audit
+boundary map: the primitives assumed, the invariants argued and where each is
+enforced, and — at length — what this protocol **does not** protect against.
+
+Read that section before deploying anything. Sybil attacks, whitewashing,
+collusion, and root-key compromise are not mitigated, and the document says so
+in those words. It also records that nothing here has been reviewed by anyone
+other than its author.
+
 ## Contributing
 
 The specification is the primary artifact; code follows it. Changes that alter
