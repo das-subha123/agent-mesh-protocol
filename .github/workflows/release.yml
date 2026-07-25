@@ -104,11 +104,27 @@ jobs:
             packages/cli
           do
             name=$(node -p "require('./$dir/package.json').name")
-            echo "::group::publishing $name"
-            # --provenance links the artifact to this workflow run and commit.
-            # --access public is also declared in each manifest; passing it here
-            # too means a manifest regression cannot silently publish private.
-            npm publish --workspace "$name" --access public --provenance
+            version=$(node -p "require('./$dir/package.json').version")
+            echo "::group::publishing $name@$version"
+
+            # Skip what is already on the registry rather than failing on it.
+            # Two cases need this. The 0.1.0 packages were published by hand,
+            # because a trusted publisher cannot be configured for a package
+            # that does not exist yet. And when a release publishes to one
+            # registry and then fails on the other, the fix is to re-run it —
+            # which is only possible if the half that succeeded is tolerated.
+            #
+            # This never overwrites: npm forbids replacing a published version,
+            # so the worst case is a release that publishes nothing.
+            if npm view "$name@$version" version > /dev/null 2>&1; then
+              echo "$name@$version is already published; skipping"
+            else
+              # --provenance links the artifact to this workflow run and commit.
+              # --access public is also declared in each manifest; passing it
+              # here too means a manifest regression cannot silently publish
+              # private.
+              npm publish --workspace "$name" --access public --provenance
+            fi
             echo "::endgroup::"
           done
 
@@ -140,3 +156,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: python/dist/
+          # Same reasoning as the npm job: 0.1.0 went up by hand, and a release
+          # that already placed this version should be re-runnable. PyPI will
+          # not let a version be replaced, so this cannot mask a bad upload.
+          skip-existing: true
