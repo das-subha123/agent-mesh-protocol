@@ -43,12 +43,14 @@ Pre-release. The wire format is versioned `0.1` and may change until `1.0`.
 | Layer | Spec | TypeScript | Python |
 |---|---|---|---|
 | **Core** — identity, canonicalization, signed envelopes | [ADD-CORE-00](spec/add-core-00.md) | ✅ | ✅ |
-| **Layer 2** — capability delegation | planned | — | — |
+| **Layer 2** — capability delegation & invocation | [ADD-DELEG-00](spec/add-deleg-00.md) | ✅ | ✅ |
 | **Layer 1** — discovery & manifests | planned | — | — |
 | **Layer 3** — attestation & reputation | planned | — | — |
 
 The core ships first because all three layers reduce to the same two
 operations: name an agent by a DID, and sign a structured statement it makes.
+Delegation ships second because it is the only layer that is useful at N=1 —
+two agents in one process can use it before any network of peers exists.
 
 ## Design commitments
 
@@ -115,13 +117,76 @@ The two produce byte-identical envelopes. Verification establishes only that
 the holder of `iss`'s key signed this payload — **not** that they were entitled
 to whatever it requests. Authorization is Layer 2's job.
 
+### Delegating authority (Layer 2)
+
+An agent grants a strict subset of what it holds. Every link can only narrow:
+
+```ts
+import { issueDelegation, attenuateDelegation, verifyChain, budget } from '@agentmesh/delegation';
+
+// The owner grants Agent A read access to its invoices, capped at $5.
+const root = await issueDelegation(ownerSigner, {
+  aud: agentA.did,
+  can: ['invoice/read', 'invoice/list'],
+  on: 'https://api.example.com/invoices/*',
+  ttlSeconds: 3600,
+  caveats: [budget('USD', 500)],
+});
+
+// Agent A sub-delegates to Agent B — one invoice, one ability, 60 seconds.
+const chain = await attenuateDelegation(agentASigner, [root], {
+  aud: agentB.did,
+  can: ['invoice/read'],
+  on: 'https://api.example.com/invoices/42',
+  ttlSeconds: 60,
+});
+
+// The service verifies against the root it trusts.
+const grant = await verifyChain(chain, {
+  trustedRoots: [owner.did],
+  ability: 'invoice/read',
+  resource: 'https://api.example.com/invoices/42',
+  ledger,
+});
+```
+
+Widening is structurally impossible — asking for `invoice/delete`, for
+`invoice/*`, or for a resource outside the granted subtree is rejected at mint
+time *and* at verification time.
+
+A chain alone is a bearer credential, so anything valuable should also require
+an **invocation**: the holder signs the specific request, binding the service,
+command, resource, and a digest of the arguments. A stolen chain is then
+useless without the holder's key.
+
+```ts
+const invocation = await issueInvocation(agentBSigner, {
+  aud: service.did,
+  cmd: 'invoice/read',
+  on: 'https://api.example.com/invoices/42',
+  prf: grant.proof,
+  args: { invoiceId: 42 },
+  ttlSeconds: 60,
+});
+
+await verifyInvocation(invocation, chain, {
+  selfDid: service.did,
+  trustedRoots: [owner.did],
+  args: receivedArgs,   // digest must match what was signed
+  nonceStore,           // enforces at-most-once
+  ledger,
+  consume: { invocations: 1, spend: { currency: 'USD', amountMinor: 25 } },
+});
+```
+
 ## Repository layout
 
 ```
 spec/                    Normative specifications (RFC-style)
 test-vectors/            Normative cross-language conformance vectors
-packages/core/           TypeScript reference implementation
-python/                  Python reference implementation
+packages/core/           @agentmesh/core        — identity and envelopes
+packages/delegation/     @agentmesh/delegation  — capability chains
+python/                  agentmesh              — both layers, one distribution
 scripts/                 Vector generation, crypto validation, interop harness
 ```
 

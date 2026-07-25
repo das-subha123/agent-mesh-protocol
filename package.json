@@ -19,8 +19,10 @@
     "test:all": "npm test && npm run test:py && npm run interop",
     "typecheck": "tsc --build --dry",
     "validate": "npm run build && node scripts/validate-crypto.mjs",
-    "vectors": "npm run build && node scripts/generate-vectors.mjs",
-    "interop": "npm run build && node scripts/interop.mjs emit .interop-ts.json 150 && python scripts/interop.py check .interop-ts.json && python scripts/interop.py emit .interop-py.json 150 && node scripts/interop.mjs check .interop-py.json"
+    "vectors": "npm run build && node scripts/generate-vectors.mjs && node scripts/generate-deleg-vectors.mjs",
+    "interop": "npm run interop:core && npm run interop:deleg",
+    "interop:core": "npm run build && node scripts/interop.mjs emit .interop-ts.json 150 && python scripts/interop.py check .interop-ts.json && python scripts/interop.py emit .interop-py.json 150 && node scripts/interop.mjs check .interop-py.json",
+    "interop:deleg": "npm run build && node scripts/interop-deleg.mjs emit .interop-deleg-ts.json 60 && python scripts/interop-deleg.py check .interop-deleg-ts.json && python scripts/interop-deleg.py emit .interop-deleg-py.json 60 && node scripts/interop-deleg.mjs check .interop-deleg-py.json"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

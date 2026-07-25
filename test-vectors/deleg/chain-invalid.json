@@ -1,0 +1,892 @@
+{
+  "vectorSet": "add-deleg/chain-invalid",
+  "spec": "ADD-DELEG-00",
+  "version": "0.1",
+  "description": "Chains a conformant verifier MUST reject, with the error code it MUST report. withoutLedger means verification is run with no consumption ledger available.",
+  "vectors": [
+    {
+      "name": "empty chain",
+      "chain": [],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_MALFORMED"
+    },
+    {
+      "name": "not an array",
+      "chain": {
+        "nope": true
+      },
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_MALFORMED"
+    },
+    {
+      "name": "chain exceeds the maximum length",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkj4eLHAd14jbr3hRTsADv7H4ymYy2FpjJ59ysCA5JrgS2",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "urXDKj6u18D3iLx3Ilm_7LArOqWSZb1mIeEkR2ow1qZlJr4lltPvB9Svr2wCV72v1qEX6AUXS5m07YKWnNuDPAg"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkj4eLHAd14jbr3hRTsADv7H4ymYy2FpjJ59ysCA5JrgS2",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkmij8cveRmFwmPshbKK3VfDP3iXA47SNzsze2oChaDMor",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uKcypegbXhbuM-CYspUHzqV8jRLbtpHM-yu7JHhSFGzmcIecKKw1ZQ2_U5c_CNtLqh5lBoQkgdVgBJ-If1P13Bw"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkmij8cveRmFwmPshbKK3VfDP3iXA47SNzsze2oChaDMor",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6MktZuyuDycGmuNaMrkdDntCQTuR1diTZGEstb4Rx3xSc8Y",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uTnn3SCpsKDGzNnEl2XIa2wpLUa5RmZak_CQH5YE1Z2ZeTvATzRA3-NpjPD8r_7X0_ilr53tJA3BJepPSK7B8Cw"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktZuyuDycGmuNaMrkdDntCQTuR1diTZGEstb4Rx3xSc8Y",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6MkiEctizssj6DNBSuyn11fgK179GtjwDCpzURGKn1Mgzrk",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "u9m7vMNxnpSZYijB-XMLko1i382zQA3-avGFu5wbLUoSctHrYsR0WGnXpv4mu1fomTUdAaPr3nt0w7vJWrUQ7Dg"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MkiEctizssj6DNBSuyn11fgK179GtjwDCpzURGKn1Mgzrk",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6MkizqwQ87xx23vYJU7G6nkkRr5m7ZeMeQH72jZmz337g8p",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uEGU4W0i6QehTtO7h7cEMBR9d-L_qeI4Wwu4RyEnElPQg759wPoDpCs453azfwmZOnqBqr5AULQNgb8a6Xm9GDQ"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MkizqwQ87xx23vYJU7G6nkkRr5m7ZeMeQH72jZmz337g8p",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6MkftAGtgqrsdG3fp4QGj4FdiiuajyjTRcLWVs4UxThFJQX",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uAeQx0suDQNjAKEyHN_ROQ4ul0XpTj_oJHtAduqKqkIcUcfPH93EEsz9Wipn0OzER3lQ3EDuNqr1te0y_1MoZAg"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MkftAGtgqrsdG3fp4QGj4FdiiuajyjTRcLWVs4UxThFJQX",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6MkryjCNxwR6hPxYRMpEQMLAzXKrS24Mp2XpikUnSPPv2xZ",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uIORufe9vaALDhDPjG515XOQxCQcAj1YwcWhLEqwgISeuPBYbSkT3Z3Bjl2znOUZ5mEaS6H0WyEtH8VncgFYMBQ"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MkryjCNxwR6hPxYRMpEQMLAzXKrS24Mp2XpikUnSPPv2xZ",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6MkkrLgyHatKN1Svt48xPy6UYzdoybybgrWty617ypBfmAE",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uS2hMFNXouu7K8ePr-ey_Ua7XQNGx5JsAiT7R5mqe8G99ty2TKeYbiEpu_9MA7N9Zrs7G21pLmRwfZLQnngatBQ"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MkkrLgyHatKN1Svt48xPy6UYzdoybybgrWty617ypBfmAE",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mknrntx7vbXveYZdg96ukgXVBqPcpRY1C4X22adfi3Npg7",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "u5z_QcgQXL2eU1QOwqIoVHdyktfahBSbBUJY2QIBACQUkU5-cT95uhrEgnQEojd0zyUqGdY9FYWNveIOIh4iEBQ"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_CHAIN_TOO_LONG"
+    },
+    {
+      "name": "root is not a trusted authority",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkor1rNXpVqyrqmetuqu8J6hvrwjzARTGR3ARfEg7EntdA"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_ROOT_UNTRUSTED"
+    },
+    {
+      "name": "no trusted roots configured rejects everything",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        }
+      ],
+      "options": {
+        "trustedRoots": [],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_ROOT_UNTRUSTED"
+    },
+    {
+      "name": "link issuer is not its parent audience",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkor1rNXpVqyrqmetuqu8J6hvrwjzARTGR3ARfEg7EntdA",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uQqbbvn_WXwKjSXEoc2-ez0K5342sNZdvRHLqe2zqN33L_7vC212pNfMgkH8Idjwfe9_T7rw_hKYu4Kwl6leqAQ"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_CHAIN_BROKEN"
+    },
+    {
+      "name": "ability escalation: child claims an ability the parent lacks",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+            "can": [
+              "invoice/delete"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uqKC9L8AAJaOiKh5hD5OjkNh33-tWSnbPllFZ4uvU8GJqZFxo_IMDoCeMbz1YxJqNjrZounoSDfFprT089qKbAQ"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_ESCALATION"
+    },
+    {
+      "name": "ability escalation: child widens a concrete grant to a wildcard",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+            "can": [
+              "invoice/*"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "uGa1i96XtCOx_T0ctGVWMdMTHYL0yRZulxjI1buKDH8PS9WiR9RO43la0vkpUItUlmMT9QTd7rKSJqyD1XNqYAw"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_ESCALATION"
+    },
+    {
+      "name": "resource escalation: child reaches outside the granted subtree",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/payroll/1",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw"
+          },
+          "sig": "u-fIJeb8xkmKwOSvVZG95v2o0fG8j7CBbX5sNKXLUy7TJkcZQ4uEnpjoTCQkDG_HZYHH5eGLkUxS7tp1vPcqKDQ"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_ESCALATION"
+    },
+    {
+      "name": "expired delegation",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1749992800,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1749996400,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw"
+          },
+          "sig": "u_gZVPuZ9Vui6s-jd2PS4TfZcHX73Y9qVLQaKaRjsHaN2ntN_aV7QyS7ZvfCqzPaw0vjLuPl_ov69p_1JTSn-Bw"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_EXPIRED"
+    },
+    {
+      "name": "delegation is not yet valid",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750200000,
+            "nbf": 1750100000,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw"
+          },
+          "sig": "uiKPqa-0NXD8zF-wqcWFcw4JexbvDZdpaSvnsuY2LOeN8yVrq96gpp4BkyJBqn2upsWW2BIQU4mNaqMwqs7etAg"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_NOT_YET_VALID"
+    },
+    {
+      "name": "unknown caveat type fails closed",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "com.example/unimplemented",
+                "value": 1
+              }
+            ]
+          },
+          "sig": "uUKGx_buVZoWG59MerC_nYjDB42z__43IPKSioshRnlitIflVCqvIrzRb4AYfIwCmt_kaqa0wlhiYLJTyqHwiDQ"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_CAVEAT_UNKNOWN"
+    },
+    {
+      "name": "stateful caveat with no ledger fails closed",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uheSOZPn0qBgQ1-kEyZV_NrZQQ7ycw4dW330hCTV39lN9dE0J5jay3eMrTanUaB5y3zutjTtlJChT7ijTM9wtCQ"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "withoutLedger": true,
+      "expectedError": "DELEGATION_CAVEAT_FAILED"
+    },
+    {
+      "name": "requested ability is not granted",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100,
+        "ability": "invoice/delete"
+      },
+      "expectedError": "DELEGATION_ABILITY_DENIED"
+    },
+    {
+      "name": "requested resource is not granted",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100,
+        "resource": "https://api.example.com/payroll/1"
+      },
+      "expectedError": "DELEGATION_RESOURCE_DENIED"
+    },
+    {
+      "name": "payload modified after signing",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/delete"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "unknown payload member is rejected even when validly signed",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "superpower": true
+          },
+          "sig": "uL4SQwmlwujodBsQq_FyNXsh7Gn95UrUu9EMPgjGUg4JkHLqcgyaWDrpTG6ymLFtZkPHzYAF8t17C1ZjeS7p9Cg"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_MALFORMED"
+    },
+    {
+      "name": "malformed ability syntax",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read/extra"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw"
+          },
+          "sig": "uNOJtsOiQpRsTI60eG48RahYFoxIjQdjNDF9z9ZNpm3u2P0XR5JUygF0UCzDUz8tWDyWdvxtNFS26iqW-qJQxAw"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_MALFORMED"
+    },
+    {
+      "name": "empty ability list grants nothing and is malformed",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw"
+          },
+          "sig": "u9se-pIXfIjY3I2oL9vwky6yj4eCdLHf-8vW9PAuB3HxQuyOVt5fslBaamcsqdYzvKaq79TzJeK2kXMAT_Pc2Ag"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_MALFORMED"
+    },
+    {
+      "name": "missing expiry",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw"
+          },
+          "sig": "uuWwLUZu7_GfzVEulnYVkcjn7ako1NfwxeV9NVcj_beufIkSYJ3xWqDA1rUuYfPPHo8aW-_Xrg1mqV9QB_CAcBw"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_MALFORMED"
+    },
+    {
+      "name": "nonce below the minimum entropy",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAEC"
+          },
+          "sig": "uYDNOqm3UiR-37QdlY-mUHA9v5F6q197e0-6RWHI4BMvuRU2byQqAgFQWmSqiIxET6N-bhcdBAhymEOqHRNXyDw"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "DELEGATION_MALFORMED"
+    },
+    {
+      "name": "envelope is not a delegation",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/receipt",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw"
+          },
+          "sig": "udiswcK0MjCQFfJXg6tZiiMsCUGM9BkNtCSjrbbx-HvkpgSFT3FvKsK6RkXINKqjK3Jb9jgo4rPT3nIlk20W9CQ"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "expectedError": "ENVELOPE_TYPE_MISMATCH"
+    }
+  ]
+}

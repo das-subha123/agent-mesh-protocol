@@ -1,0 +1,380 @@
+{
+  "vectorSet": "add-deleg/chain",
+  "spec": "ADD-DELEG-00",
+  "version": "0.1",
+  "description": "Valid delegation chains and the effective grant each yields.",
+  "identities": {
+    "owner": {
+      "did": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+      "secretKeyHex": "42e8bfb6dbc92c82cf2b45081603aff2f4f0686b17bff41be7ee1c890a9ccfe4"
+    },
+    "agent-a": {
+      "did": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+      "secretKeyHex": "d8972f1ac8c8cb738ad1e19f45c6e498e8f5ac7508cb2f7bdccbc12769d77af1"
+    },
+    "agent-b": {
+      "did": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+      "secretKeyHex": "6d42785af487e9b6cc15f01e5cbacebcf3549df503145617cb39e2b5914e0c93"
+    },
+    "agent-c": {
+      "did": "did:key:z6Mkw5DSVhiuJNbwcQ84b7vbmFdnrZ8PbA5VxaQLXE7CvLJi",
+      "secretKeyHex": "dc6c8aa13488e38a71832a23b876cc07e7c60baa32ad486627b460cb28ce4153"
+    },
+    "service": {
+      "did": "did:key:z6MkmYhgcTv2zVeSRJ2poHJiNVfbgwsx7Xr2CssFgDD2L9gP",
+      "secretKeyHex": "d130f13cdf5a423b8bdb8c2cf55d043bfbbd909516408e273c408b0e9258099f"
+    },
+    "stranger": {
+      "did": "did:key:z6Mkor1rNXpVqyrqmetuqu8J6hvrwjzARTGR3ARfEg7EntdA",
+      "secretKeyHex": "56c1522f008cf38dcb8f2b194dff473d5cfc988cc0830c4abe953d962aaa7031"
+    }
+  },
+  "vectors": [
+    {
+      "name": "single root delegation",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "ledger": true,
+      "expectedGrant": {
+        "chainId": "u3Cuhie-t4zHgrEN4gbp79_ApIXqhOCNXENdBb_IcXpo",
+        "proof": "u3Cuhie-t4zHgrEN4gbp79_ApIXqhOCNXENdBb_IcXpo",
+        "subject": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+        "holder": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+        "can": [
+          "invoice/read",
+          "invoice/list"
+        ],
+        "on": "https://api.example.com/invoices/*",
+        "nbf": 1750000000,
+        "exp": 1750003600,
+        "caveats": [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 500
+          }
+        ],
+        "limits": {
+          "budgets": {
+            "USD": 500
+          },
+          "maxInvocations": null
+        }
+      },
+      "token": "add1.W3siYWRkIjoiMC4xIiwiaWF0IjoxNzUwMDAwMDAwLCJpc3MiOiJkaWQ6a2V5Ono2TWtwMWZDZ1pUSHdFQVh6N2pqYmNpVUx4ODRBYWRWMkhnRXk1Q1pBM1lGajhMcyIsInBheWxvYWQiOnsiYXVkIjoiZGlkOmtleTp6Nk1rdEJzTVg4Q3A5WUpZSmprY2k5TXVEUTlQN043dVlxbXk0c21od29kaFdiZHkiLCJjYW4iOlsiaW52b2ljZS9yZWFkIiwiaW52b2ljZS9saXN0Il0sImNhdmVhdHMiOlt7ImN1cnJlbmN5IjoiVVNEIiwibGltaXRNaW5vciI6NTAwLCJ0eXBlIjoiYWRkL2J1ZGdldCJ9XSwiZXhwIjoxNzUwMDAzNjAwLCJub25jZSI6InVBQUVDQXdRRkJnY0lDUW9MREEwT0R3Iiwib24iOiJodHRwczovL2FwaS5leGFtcGxlLmNvbS9pbnZvaWNlcy8qIn0sInNpZyI6InVJYzJPcjZwckRKd1A4ZGVxSU9fOEdoX2s0MFVCam1rSGs0MHpCcEFSTlhVN2NJSnpiRXNzZk55b01Wd2Z6VmlEVXpUWlZXa010U3plOEpWS29RYW9CQSIsInR5cCI6ImFkZC9kZWxlZ2F0aW9uIn1d"
+    },
+    {
+      "name": "two links, narrowing ability and resource",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 200
+              }
+            ]
+          },
+          "sig": "uJaUobyUa6b-BRffi-RDw3jzE-5XU_5SB-PY05ls0743di7ztSt3E_JEEf02G06_rYXWSvDXh04i5aDFv50tiCA"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "ledger": true,
+      "expectedGrant": {
+        "chainId": "u3Cuhie-t4zHgrEN4gbp79_ApIXqhOCNXENdBb_IcXpo",
+        "proof": "uKYgzwSKzFJRblYNFKnUB1BBSF8qMP05f8GrAbBWV530",
+        "subject": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+        "holder": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+        "can": [
+          "invoice/read"
+        ],
+        "on": "https://api.example.com/invoices/42",
+        "nbf": 1750000010,
+        "exp": 1750001800,
+        "caveats": [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 200
+          }
+        ],
+        "limits": {
+          "budgets": {
+            "USD": 200
+          },
+          "maxInvocations": null
+        }
+      },
+      "token": "add1.W3siYWRkIjoiMC4xIiwiaWF0IjoxNzUwMDAwMDAwLCJpc3MiOiJkaWQ6a2V5Ono2TWtwMWZDZ1pUSHdFQVh6N2pqYmNpVUx4ODRBYWRWMkhnRXk1Q1pBM1lGajhMcyIsInBheWxvYWQiOnsiYXVkIjoiZGlkOmtleTp6Nk1rdEJzTVg4Q3A5WUpZSmprY2k5TXVEUTlQN043dVlxbXk0c21od29kaFdiZHkiLCJjYW4iOlsiaW52b2ljZS9yZWFkIiwiaW52b2ljZS9saXN0Il0sImNhdmVhdHMiOlt7ImN1cnJlbmN5IjoiVVNEIiwibGltaXRNaW5vciI6NTAwLCJ0eXBlIjoiYWRkL2J1ZGdldCJ9XSwiZXhwIjoxNzUwMDAzNjAwLCJub25jZSI6InVBQUVDQXdRRkJnY0lDUW9MREEwT0R3Iiwib24iOiJodHRwczovL2FwaS5leGFtcGxlLmNvbS9pbnZvaWNlcy8qIn0sInNpZyI6InVJYzJPcjZwckRKd1A4ZGVxSU9fOEdoX2s0MFVCam1rSGs0MHpCcEFSTlhVN2NJSnpiRXNzZk55b01Wd2Z6VmlEVXpUWlZXa010U3plOEpWS29RYW9CQSIsInR5cCI6ImFkZC9kZWxlZ2F0aW9uIn0seyJhZGQiOiIwLjEiLCJpYXQiOjE3NTAwMDAwMTAsImlzcyI6ImRpZDprZXk6ejZNa3RCc01YOENwOVlKWUpqa2NpOU11RFE5UDdON3VZcW15NHNtaHdvZGhXYmR5IiwicGF5bG9hZCI6eyJhdWQiOiJkaWQ6a2V5Ono2TWtpeXB4bTVCcmVkNWFCSFFMMU5WM1I0aVpja2lnRWIzdkdOTFk0RnFDa045eSIsImNhbiI6WyJpbnZvaWNlL3JlYWQiXSwiY2F2ZWF0cyI6W3siY3VycmVuY3kiOiJVU0QiLCJsaW1pdE1pbm9yIjoyMDAsInR5cGUiOiJhZGQvYnVkZ2V0In1dLCJleHAiOjE3NTAwMDE4MDAsIm5vbmNlIjoidUVCRVNFeFFWRmhjWUdSb2JIQjBlSHciLCJvbiI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tL2ludm9pY2VzLzQyIn0sInNpZyI6InVKYVVvYnlVYTZiLUJSZmZpLVJEdzNqekUtNVhVXzVTQi1QWTA1bHMwNzQzZGk3enRTdDNFX0pFRWYwMkcwNl9yWVhXU3ZEWGgwNGk1YURGdjUwdGlDQSIsInR5cCI6ImFkZC9kZWxlZ2F0aW9uIn1d"
+    },
+    {
+      "name": "three links, window is the intersection and caveats accumulate",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 200
+              }
+            ]
+          },
+          "sig": "uJaUobyUa6b-BRffi-RDw3jzE-5XU_5SB-PY05ls0743di7ztSt3E_JEEf02G06_rYXWSvDXh04i5aDFv50tiCA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+          "iat": 1750000020,
+          "payload": {
+            "aud": "did:key:z6Mkw5DSVhiuJNbwcQ84b7vbmFdnrZ8PbA5VxaQLXE7CvLJi",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750000900,
+            "nonce": "uICEiIyQlJicoKSorLC0uLw",
+            "caveats": [
+              {
+                "type": "add/max-invocations",
+                "limit": 3
+              }
+            ]
+          },
+          "sig": "uuHmgMtu8OBq4pCVmJu7rxPl0Ak1dPLcQwMjjLWCaFLh-HG8Y-rRHAQJm8wD3CAYtg5pFw4JQZemt5p_3RVk_Dw"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100
+      },
+      "ledger": true,
+      "expectedGrant": {
+        "chainId": "u3Cuhie-t4zHgrEN4gbp79_ApIXqhOCNXENdBb_IcXpo",
+        "proof": "uM-3j-3OOM-PVrISlmpalP4pu8n_hQinX5q3MLYCzB0M",
+        "subject": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+        "holder": "did:key:z6Mkw5DSVhiuJNbwcQ84b7vbmFdnrZ8PbA5VxaQLXE7CvLJi",
+        "can": [
+          "invoice/read"
+        ],
+        "on": "https://api.example.com/invoices/42",
+        "nbf": 1750000020,
+        "exp": 1750000900,
+        "caveats": [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 200
+          },
+          {
+            "type": "add/max-invocations",
+            "limit": 3
+          }
+        ],
+        "limits": {
+          "budgets": {
+            "USD": 200
+          },
+          "maxInvocations": 3
+        }
+      },
+      "token": "add1.W3siYWRkIjoiMC4xIiwiaWF0IjoxNzUwMDAwMDAwLCJpc3MiOiJkaWQ6a2V5Ono2TWtwMWZDZ1pUSHdFQVh6N2pqYmNpVUx4ODRBYWRWMkhnRXk1Q1pBM1lGajhMcyIsInBheWxvYWQiOnsiYXVkIjoiZGlkOmtleTp6Nk1rdEJzTVg4Q3A5WUpZSmprY2k5TXVEUTlQN043dVlxbXk0c21od29kaFdiZHkiLCJjYW4iOlsiaW52b2ljZS9yZWFkIiwiaW52b2ljZS9saXN0Il0sImNhdmVhdHMiOlt7ImN1cnJlbmN5IjoiVVNEIiwibGltaXRNaW5vciI6NTAwLCJ0eXBlIjoiYWRkL2J1ZGdldCJ9XSwiZXhwIjoxNzUwMDAzNjAwLCJub25jZSI6InVBQUVDQXdRRkJnY0lDUW9MREEwT0R3Iiwib24iOiJodHRwczovL2FwaS5leGFtcGxlLmNvbS9pbnZvaWNlcy8qIn0sInNpZyI6InVJYzJPcjZwckRKd1A4ZGVxSU9fOEdoX2s0MFVCam1rSGs0MHpCcEFSTlhVN2NJSnpiRXNzZk55b01Wd2Z6VmlEVXpUWlZXa010U3plOEpWS29RYW9CQSIsInR5cCI6ImFkZC9kZWxlZ2F0aW9uIn0seyJhZGQiOiIwLjEiLCJpYXQiOjE3NTAwMDAwMTAsImlzcyI6ImRpZDprZXk6ejZNa3RCc01YOENwOVlKWUpqa2NpOU11RFE5UDdON3VZcW15NHNtaHdvZGhXYmR5IiwicGF5bG9hZCI6eyJhdWQiOiJkaWQ6a2V5Ono2TWtpeXB4bTVCcmVkNWFCSFFMMU5WM1I0aVpja2lnRWIzdkdOTFk0RnFDa045eSIsImNhbiI6WyJpbnZvaWNlL3JlYWQiXSwiY2F2ZWF0cyI6W3siY3VycmVuY3kiOiJVU0QiLCJsaW1pdE1pbm9yIjoyMDAsInR5cGUiOiJhZGQvYnVkZ2V0In1dLCJleHAiOjE3NTAwMDE4MDAsIm5vbmNlIjoidUVCRVNFeFFWRmhjWUdSb2JIQjBlSHciLCJvbiI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tL2ludm9pY2VzLzQyIn0sInNpZyI6InVKYVVvYnlVYTZiLUJSZmZpLVJEdzNqekUtNVhVXzVTQi1QWTA1bHMwNzQzZGk3enRTdDNFX0pFRWYwMkcwNl9yWVhXU3ZEWGgwNGk1YURGdjUwdGlDQSIsInR5cCI6ImFkZC9kZWxlZ2F0aW9uIn0seyJhZGQiOiIwLjEiLCJpYXQiOjE3NTAwMDAwMjAsImlzcyI6ImRpZDprZXk6ejZNa2l5cHhtNUJyZWQ1YUJIUUwxTlYzUjRpWmNraWdFYjN2R05MWTRGcUNrTjl5IiwicGF5bG9hZCI6eyJhdWQiOiJkaWQ6a2V5Ono2TWt3NURTVmhpdUpOYndjUTg0Yjd2Ym1GZG5yWjhQYkE1VnhhUUxYRTdDdkxKaSIsImNhbiI6WyJpbnZvaWNlL3JlYWQiXSwiY2F2ZWF0cyI6W3sibGltaXQiOjMsInR5cGUiOiJhZGQvbWF4LWludm9jYXRpb25zIn1dLCJleHAiOjE3NTAwMDA5MDAsIm5vbmNlIjoidUlDRWlJeVFsSmljb0tTb3JMQzB1THciLCJvbiI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tL2ludm9pY2VzLzQyIn0sInNpZyI6InV1SG1nTXR1OE9CcTRwQ1ZtSnU3cnhQbDBBazFkUExjUXdNampMV0NhRkxoLUhHOFktclJIQVFKbTh3RDNDQVl0ZzVwRnc0SlFaZW10NXBfM1JWa19EdyIsInR5cCI6ImFkZC9kZWxlZ2F0aW9uIn1d"
+    },
+    {
+      "name": "requested ability and resource are checked against the final link",
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 200
+              }
+            ]
+          },
+          "sig": "uJaUobyUa6b-BRffi-RDw3jzE-5XU_5SB-PY05ls0743di7ztSt3E_JEEf02G06_rYXWSvDXh04i5aDFv50tiCA"
+        }
+      ],
+      "options": {
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000100,
+        "ability": "invoice/read",
+        "resource": "https://api.example.com/invoices/42"
+      },
+      "ledger": true,
+      "expectedGrant": {
+        "chainId": "u3Cuhie-t4zHgrEN4gbp79_ApIXqhOCNXENdBb_IcXpo",
+        "proof": "uKYgzwSKzFJRblYNFKnUB1BBSF8qMP05f8GrAbBWV530",
+        "subject": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+        "holder": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+        "can": [
+          "invoice/read"
+        ],
+        "on": "https://api.example.com/invoices/42",
+        "nbf": 1750000010,
+        "exp": 1750001800,
+        "caveats": [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 200
+          }
+        ],
+        "limits": {
+          "budgets": {
+            "USD": 200
+          },
+          "maxInvocations": null
+        }
+      },
+      "token": "add1.W3siYWRkIjoiMC4xIiwiaWF0IjoxNzUwMDAwMDAwLCJpc3MiOiJkaWQ6a2V5Ono2TWtwMWZDZ1pUSHdFQVh6N2pqYmNpVUx4ODRBYWRWMkhnRXk1Q1pBM1lGajhMcyIsInBheWxvYWQiOnsiYXVkIjoiZGlkOmtleTp6Nk1rdEJzTVg4Q3A5WUpZSmprY2k5TXVEUTlQN043dVlxbXk0c21od29kaFdiZHkiLCJjYW4iOlsiaW52b2ljZS9yZWFkIiwiaW52b2ljZS9saXN0Il0sImNhdmVhdHMiOlt7ImN1cnJlbmN5IjoiVVNEIiwibGltaXRNaW5vciI6NTAwLCJ0eXBlIjoiYWRkL2J1ZGdldCJ9XSwiZXhwIjoxNzUwMDAzNjAwLCJub25jZSI6InVBQUVDQXdRRkJnY0lDUW9MREEwT0R3Iiwib24iOiJodHRwczovL2FwaS5leGFtcGxlLmNvbS9pbnZvaWNlcy8qIn0sInNpZyI6InVJYzJPcjZwckRKd1A4ZGVxSU9fOEdoX2s0MFVCam1rSGs0MHpCcEFSTlhVN2NJSnpiRXNzZk55b01Wd2Z6VmlEVXpUWlZXa010U3plOEpWS29RYW9CQSIsInR5cCI6ImFkZC9kZWxlZ2F0aW9uIn0seyJhZGQiOiIwLjEiLCJpYXQiOjE3NTAwMDAwMTAsImlzcyI6ImRpZDprZXk6ejZNa3RCc01YOENwOVlKWUpqa2NpOU11RFE5UDdON3VZcW15NHNtaHdvZGhXYmR5IiwicGF5bG9hZCI6eyJhdWQiOiJkaWQ6a2V5Ono2TWtpeXB4bTVCcmVkNWFCSFFMMU5WM1I0aVpja2lnRWIzdkdOTFk0RnFDa045eSIsImNhbiI6WyJpbnZvaWNlL3JlYWQiXSwiY2F2ZWF0cyI6W3siY3VycmVuY3kiOiJVU0QiLCJsaW1pdE1pbm9yIjoyMDAsInR5cGUiOiJhZGQvYnVkZ2V0In1dLCJleHAiOjE3NTAwMDE4MDAsIm5vbmNlIjoidUVCRVNFeFFWRmhjWUdSb2JIQjBlSHciLCJvbiI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tL2ludm9pY2VzLzQyIn0sInNpZyI6InVKYVVvYnlVYTZiLUJSZmZpLVJEdzNqekUtNVhVXzVTQi1QWTA1bHMwNzQzZGk3enRTdDNFX0pFRWYwMkcwNl9yWVhXU3ZEWGgwNGk1YURGdjUwdGlDQSIsInR5cCI6ImFkZC9kZWxlZ2F0aW9uIn1d"
+    }
+  ]
+}

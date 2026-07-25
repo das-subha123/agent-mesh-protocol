@@ -1,0 +1,136 @@
+{
+  "vectorSet": "add-deleg/invocation",
+  "spec": "ADD-DELEG-00",
+  "version": "0.1",
+  "description": "Invocation envelopes and argument digests. args = multibase_u(SHA-256(\"ADD/0.1:args\\n\" || JCS(arguments))).",
+  "argumentsDigests": [
+    {
+      "name": "object",
+      "arguments": {
+        "invoiceId": 42,
+        "fields": [
+          "total",
+          "currency"
+        ]
+      },
+      "digest": "uU_aBO5BxsK1ANs0jR2a5i9lj13vaG909d-OeA97WuP8"
+    },
+    {
+      "name": "null",
+      "arguments": null,
+      "digest": "u8ycplQ_XH9KA7EHUi6lTq0aMtsI-XzSKHGUz0dv8IeQ"
+    },
+    {
+      "name": "empty object",
+      "arguments": {},
+      "digest": "u0zpREFxWuHPUosar5KpnDWMZaiJvamFfbgNw6RtG2hs"
+    },
+    {
+      "name": "array",
+      "arguments": [
+        1,
+        "two",
+        null
+      ],
+      "digest": "umldt4u1hiOb5tfsPCSRztj5KWCosNy2rintMnLprEtU"
+    },
+    {
+      "name": "key order does not matter",
+      "arguments": {
+        "b": 1,
+        "a": 2
+      },
+      "digest": "u7CkaGH8Fl4peQ83JuyGvUsSc2KhpnjFrlxSdxF9JmHk"
+    }
+  ],
+  "vectors": [
+    {
+      "name": "valid invocation with argument binding",
+      "invocation": {
+        "add": "0.1",
+        "typ": "add/invocation",
+        "iss": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+        "iat": 1750000030,
+        "payload": {
+          "aud": "did:key:z6MkmYhgcTv2zVeSRJ2poHJiNVfbgwsx7Xr2CssFgDD2L9gP",
+          "cmd": "invoice/read",
+          "on": "https://api.example.com/invoices/42",
+          "prf": "uKYgzwSKzFJRblYNFKnUB1BBSF8qMP05f8GrAbBWV530",
+          "args": "uU_aBO5BxsK1ANs0jR2a5i9lj13vaG909d-OeA97WuP8",
+          "nonce": "uICEiIyQlJicoKSorLC0uLw",
+          "exp": 1750000090
+        },
+        "sig": "uhU_nbDi7Td5Fv8xSOmp9df9ry5RHpyjRWDjcEKyz8vIyV6vSRm4EEYLSkpPcODQG9hCrWfs_5VA57GP3Q-rtDQ"
+      },
+      "chain": [
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls",
+          "iat": 1750000000,
+          "payload": {
+            "aud": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+            "can": [
+              "invoice/read",
+              "invoice/list"
+            ],
+            "on": "https://api.example.com/invoices/*",
+            "exp": 1750003600,
+            "nonce": "uAAECAwQFBgcICQoLDA0ODw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 500
+              }
+            ]
+          },
+          "sig": "uIc2Or6prDJwP8deqIO_8Gh_k40UBjmkHk40zBpARNXU7cIJzbEssfNyoMVwfzViDUzTZVWkMtSze8JVKoQaoBA"
+        },
+        {
+          "add": "0.1",
+          "typ": "add/delegation",
+          "iss": "did:key:z6MktBsMX8Cp9YJYJjkci9MuDQ9P7N7uYqmy4smhwodhWbdy",
+          "iat": 1750000010,
+          "payload": {
+            "aud": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+            "can": [
+              "invoice/read"
+            ],
+            "on": "https://api.example.com/invoices/42",
+            "exp": 1750001800,
+            "nonce": "uEBESExQVFhcYGRobHB0eHw",
+            "caveats": [
+              {
+                "type": "add/budget",
+                "currency": "USD",
+                "limitMinor": 200
+              }
+            ]
+          },
+          "sig": "uJaUobyUa6b-BRffi-RDw3jzE-5XU_5SB-PY05ls0743di7ztSt3E_JEEf02G06_rYXWSvDXh04i5aDFv50tiCA"
+        }
+      ],
+      "arguments": {
+        "invoiceId": 42,
+        "fields": [
+          "total",
+          "currency"
+        ]
+      },
+      "options": {
+        "selfDid": "did:key:z6MkmYhgcTv2zVeSRJ2poHJiNVfbgwsx7Xr2CssFgDD2L9gP",
+        "trustedRoots": [
+          "did:key:z6Mkp1fCgZTHwEAXz7jjbciULx84AadV2HgEy5CZA3YFj8Ls"
+        ],
+        "now": 1750000040
+      },
+      "expected": {
+        "holder": "did:key:z6Mkiypxm5Bred5aBHQL1NV3R4iZckigEb3vGNLY4FqCkN9y",
+        "cmd": "invoice/read",
+        "on": "https://api.example.com/invoices/42"
+      }
+    }
+  ],
+  "token": "add1.eyJhZGQiOiIwLjEiLCJpYXQiOjE3NTAwMDAwMzAsImlzcyI6ImRpZDprZXk6ejZNa2l5cHhtNUJyZWQ1YUJIUUwxTlYzUjRpWmNraWdFYjN2R05MWTRGcUNrTjl5IiwicGF5bG9hZCI6eyJhcmdzIjoidVVfYUJPNUJ4c0sxQU5zMGpSMmE1aTlsajEzdmFHOTA5ZC1PZUE5N1d1UDgiLCJhdWQiOiJkaWQ6a2V5Ono2TWttWWhnY1R2MnpWZVNSSjJwb0hKaU5WZmJnd3N4N1hyMkNzc0ZnREQyTDlnUCIsImNtZCI6Imludm9pY2UvcmVhZCIsImV4cCI6MTc1MDAwMDA5MCwibm9uY2UiOiJ1SUNFaUl5UWxKaWNvS1NvckxDMHVMdyIsIm9uIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vaW52b2ljZXMvNDIiLCJwcmYiOiJ1S1lnendTS3pGSlJibFlORktuVUIxQkJTRjhxTVAwNWY4R3JBYkJXVjUzMCJ9LCJzaWciOiJ1aFVfbmJEaTdUZDVGdjh4U09tcDlkZjlyeTVSSHB5alJXRGpjRUt5ejh2SXlWNnZTUm00RUVZTFNrcFBjT0RRRzloQ3JXZnNfNVZBNTdHUDNRLXJ0RFEiLCJ0eXAiOiJhZGQvaW52b2NhdGlvbiJ9"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@agentmesh/delegation",
+  "version": "0.1.0",
+  "description": "ADD Protocol Layer 2: attenuable capability delegation chains and invocation binding",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "!dist/src/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@agentmesh/core": "0.1.0",
+    "@noble/hashes": "2.2.0"
+  }
+}

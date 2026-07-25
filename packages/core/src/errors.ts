@@ -23,10 +23,15 @@ export type AddErrorCode =
   | 'CLOCK_SKEW';
 
 export class AddError extends Error {
-  readonly code: AddErrorCode;
+  /**
+   * A stable code from the ADD registry. Typed as `string` rather than the
+   * core union because layers above (ADD-DELEG, ADD-DISCO, ADD-ATTEST) extend
+   * the registry with their own codes and raise the same error class.
+   */
+  readonly code: string;
   readonly details: Readonly<Record<string, unknown>>;
 
-  constructor(code: AddErrorCode, message: string, details: Record<string, unknown> = {}) {
+  constructor(code: string, message: string, details: Record<string, unknown> = {}) {
     super(`[${code}] ${message}`);
     this.name = 'AddError';
     this.code = code;

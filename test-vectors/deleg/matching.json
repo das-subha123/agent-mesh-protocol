@@ -1,0 +1,135 @@
+{
+  "vectorSet": "add-deleg/matching",
+  "spec": "ADD-DELEG-00",
+  "version": "0.1",
+  "description": "Ability and resource matching truth tables. These predicates are the entire authorization surface of Layer 2.",
+  "abilities": [
+    {
+      "granted": "*",
+      "requested": "invoice/read",
+      "permits": true,
+      "note": "the root wildcard permits everything"
+    },
+    {
+      "granted": "*",
+      "requested": "*",
+      "permits": true
+    },
+    {
+      "granted": "invoice/*",
+      "requested": "invoice/read",
+      "permits": true
+    },
+    {
+      "granted": "invoice/*",
+      "requested": "invoice/*",
+      "permits": true,
+      "note": "exact equality also matches"
+    },
+    {
+      "granted": "invoice/read",
+      "requested": "invoice/read",
+      "permits": true
+    },
+    {
+      "granted": "invoice/read",
+      "requested": "invoice/write",
+      "permits": false
+    },
+    {
+      "granted": "invoice/read",
+      "requested": "invoice/read-all",
+      "permits": false,
+      "note": "prefix matching is never applied to the action segment"
+    },
+    {
+      "granted": "invoice/*",
+      "requested": "invoiceother/read",
+      "permits": false,
+      "note": "the compared prefix retains the slash, so ns/* cannot reach nsother/*"
+    },
+    {
+      "granted": "invoice/read",
+      "requested": "*",
+      "permits": false,
+      "note": "a concrete grant cannot widen"
+    },
+    {
+      "granted": "invoice/read",
+      "requested": "invoice/*",
+      "permits": false
+    },
+    {
+      "granted": "Invoice/read",
+      "requested": "invoice/read",
+      "permits": false,
+      "note": "matching is case-sensitive"
+    },
+    {
+      "granted": "invoice/read",
+      "requested": "Invoice/read",
+      "permits": false
+    }
+  ],
+  "resources": [
+    {
+      "granted": "*",
+      "requested": "https://api.example.com/x",
+      "permits": true
+    },
+    {
+      "granted": "https://api.example.com/x",
+      "requested": "https://api.example.com/x",
+      "permits": true
+    },
+    {
+      "granted": "https://api.example.com/docs/*",
+      "requested": "https://api.example.com/docs/42",
+      "permits": true
+    },
+    {
+      "granted": "https://api.example.com/docs/*",
+      "requested": "https://api.example.com/docs/a/b",
+      "permits": true
+    },
+    {
+      "granted": "https://api.example.com/docs/*",
+      "requested": "https://api.example.com/docs/",
+      "permits": true
+    },
+    {
+      "granted": "https://api.example.com/docs/*",
+      "requested": "https://api.example.com/docsecret",
+      "permits": false,
+      "note": "the trailing slash is retained in the compared prefix; this is the classic bypass"
+    },
+    {
+      "granted": "https://api.example.com/docs/*",
+      "requested": "https://api.example.com/docs",
+      "permits": false,
+      "note": "the wildcard covers children, not the collection itself"
+    },
+    {
+      "granted": "https://api.example.com/docs",
+      "requested": "https://api.example.com/docs/42",
+      "permits": false
+    },
+    {
+      "granted": "https://API.example.com/x",
+      "requested": "https://api.example.com/x",
+      "permits": false,
+      "note": "no host case folding: comparison is byte for byte"
+    },
+    {
+      "granted": "https://api.example.com/d%20e",
+      "requested": "https://api.example.com/d e",
+      "permits": false,
+      "note": "no percent-decoding: URI normalization is a known authorization bypass"
+    },
+    {
+      "granted": "did:key:z6MkOne",
+      "requested": "did:key:z6MkTwo",
+      "permits": false
+    }
+  ]
+}

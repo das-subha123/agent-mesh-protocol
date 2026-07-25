@@ -1,0 +1,254 @@
+{
+  "vectorSet": "add-deleg/caveats",
+  "spec": "ADD-DELEG-00",
+  "version": "0.1",
+  "description": "Effective caveat sets. perLink is each chain link's caveats, root first; effective is the merged set in canonical order.",
+  "vectors": [
+    {
+      "name": "a single caveat passes through",
+      "perLink": [
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 500
+          }
+        ]
+      ],
+      "effective": [
+        {
+          "type": "add/budget",
+          "currency": "USD",
+          "limitMinor": 500
+        }
+      ],
+      "limits": {
+        "budgets": {
+          "USD": 500
+        },
+        "maxInvocations": null
+      }
+    },
+    {
+      "name": "a stricter child narrows the budget",
+      "perLink": [
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 500
+          }
+        ],
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 200
+          }
+        ]
+      ],
+      "effective": [
+        {
+          "type": "add/budget",
+          "currency": "USD",
+          "limitMinor": 200
+        }
+      ],
+      "limits": {
+        "budgets": {
+          "USD": 200
+        },
+        "maxInvocations": null
+      }
+    },
+    {
+      "name": "a looser child cannot widen: the minimum still governs",
+      "perLink": [
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 200
+          }
+        ],
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 500
+          }
+        ]
+      ],
+      "effective": [
+        {
+          "type": "add/budget",
+          "currency": "USD",
+          "limitMinor": 200
+        }
+      ],
+      "limits": {
+        "budgets": {
+          "USD": 200
+        },
+        "maxInvocations": null
+      }
+    },
+    {
+      "name": "caveats are inherited without being repeated",
+      "perLink": [
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 500
+          }
+        ],
+        []
+      ],
+      "effective": [
+        {
+          "type": "add/budget",
+          "currency": "USD",
+          "limitMinor": 500
+        }
+      ],
+      "limits": {
+        "budgets": {
+          "USD": 500
+        },
+        "maxInvocations": null
+      }
+    },
+    {
+      "name": "a child may add a caveat its parent did not set",
+      "perLink": [
+        [],
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 100
+          }
+        ]
+      ],
+      "effective": [
+        {
+          "type": "add/budget",
+          "currency": "USD",
+          "limitMinor": 100
+        }
+      ],
+      "limits": {
+        "budgets": {
+          "USD": 100
+        },
+        "maxInvocations": null
+      }
+    },
+    {
+      "name": "different currencies are independent limits",
+      "perLink": [
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 500
+          }
+        ],
+        [
+          {
+            "type": "add/budget",
+            "currency": "EUR",
+            "limitMinor": 100
+          }
+        ]
+      ],
+      "effective": [
+        {
+          "type": "add/budget",
+          "currency": "EUR",
+          "limitMinor": 100
+        },
+        {
+          "type": "add/budget",
+          "currency": "USD",
+          "limitMinor": 500
+        }
+      ],
+      "limits": {
+        "budgets": {
+          "EUR": 100,
+          "USD": 500
+        },
+        "maxInvocations": null
+      }
+    },
+    {
+      "name": "invocation limits take the minimum",
+      "perLink": [
+        [
+          {
+            "type": "add/max-invocations",
+            "limit": 10
+          }
+        ],
+        [
+          {
+            "type": "add/max-invocations",
+            "limit": 3
+          }
+        ]
+      ],
+      "effective": [
+        {
+          "type": "add/max-invocations",
+          "limit": 3
+        }
+      ],
+      "limits": {
+        "budgets": {},
+        "maxInvocations": 3
+      }
+    },
+    {
+      "name": "mixed types are ordered deterministically",
+      "perLink": [
+        [
+          {
+            "type": "add/max-invocations",
+            "limit": 5
+          },
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 900
+          }
+        ],
+        [
+          {
+            "type": "add/budget",
+            "currency": "USD",
+            "limitMinor": 50
+          }
+        ]
+      ],
+      "effective": [
+        {
+          "type": "add/budget",
+          "currency": "USD",
+          "limitMinor": 50
+        },
+        {
+          "type": "add/max-invocations",
+          "limit": 5
+        }
+      ],
+      "limits": {
+        "budgets": {
+          "USD": 50
+        },
+        "maxInvocations": 5
+      }
+    }
+  ]
+}
