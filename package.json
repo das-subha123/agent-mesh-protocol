@@ -14,7 +14,7 @@
   "scripts": {
     "build": "tsc --build",
     "clean": "tsc --build --clean",
-    "test": "npm run build && node --test \"packages/*/dist/test/**/*.test.js\" && npm run demo",
+    "test": "npm run build && node scripts/run-tests.mjs && npm run demo",
     "test:py": "cd python && python -m pytest -q",
     "test:all": "npm test && npm run test:py && npm run interop",
     "demo": "npm run build && node examples/end-to-end/walkthrough.mjs",

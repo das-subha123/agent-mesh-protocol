@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Read-only by default; no job here needs to write to the repository.
+permissions:
+  contents: read
+
+# A newer push to the same branch supersedes an in-flight run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typescript:
+    name: TypeScript (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 20 is the floor declared in package.json engines; 22 is what we
+        # develop against. The floor is tested because `node --test` changed
+        # its argument handling between them.
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Typecheck and build
+        run: npm run build
+      - name: Conformance suite and end-to-end walkthrough
+        run: npm test
+
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.10 is the floor declared in pyproject.toml requires-python.
+        python: ['3.10', '3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e "./python[dev]"
+      - name: Conformance suite
+        # Must run from python/, where pyproject.toml sets testpaths and
+        # pythonpath. Running pytest from the repo root finds no rootdir config.
+        working-directory: python
+        run: python -m pytest -q
+
+  interop:
+    name: Cross-language interop
+    runs-on: ubuntu-latest
+    needs: [typescript, python]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: npm ci
+      - run: pip install -e "./python[dev]"
+      - name: Sign in each language, verify in the other
+        run: npm run interop
+
+  vectors:
+    name: Test vectors are reproducible
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Regenerate every vector set
+        run: npm run vectors
+      - name: Fail if the committed vectors differ
+        # Test vectors are normative. If a generator no longer reproduces what
+        # is committed, either the implementation changed behaviour or a vector
+        # was hand-edited — both are spec-level events that must not pass
+        # silently.
+        run: |
+          if ! git diff --exit-code --stat -- test-vectors/; then
+            echo ""
+            echo "Committed test vectors do not match their generators."
+            echo "Run 'npm run vectors' locally and review the diff:"
+            echo "  - implementation change  -> spec change + both languages updated"
+            echo "  - hand-edited vector     -> revert it; vectors are generated"
+            exit 1
+          fi
+
+  crypto:
+    name: Cryptographic assumptions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: RFC 8032 vectors, and @noble vs Node/OpenSSL
+        run: npm run validate

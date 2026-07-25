@@ -2,7 +2,8 @@
 
 **Agent Discovery, Delegation & Trust** — an open overlay protocol for the Agentic Web.
 
-[![Spec](https://img.shields.io/badge/spec-ADD--CORE--00-blue)](spec/add-core-00.md)
+[![CI](https://github.com/das-subha123/agent-mesh-protocol/actions/workflows/ci.yml/badge.svg)](https://github.com/das-subha123/agent-mesh-protocol/actions/workflows/ci.yml)
+[![Spec](https://img.shields.io/badge/spec-ADD%200.1-blue)](spec/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
 ---
