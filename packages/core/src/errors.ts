@@ -25,7 +25,7 @@ export type AddErrorCode =
 export class AddError extends Error {
   /**
    * A stable code from the ADD registry. Typed as `string` rather than the
-   * core union because layers above (ADD-DELEG, ADD-DISCO, ADD-ATTEST) extend
+   * core union because layers above (ADD-DELEG, ADD-DISCO, ADD-TRUST) extend
    * the registry with their own codes and raise the same error class.
    */
   readonly code: string;

@@ -3,6 +3,7 @@
   "references": [
     { "path": "./packages/core" },
     { "path": "./packages/delegation" },
-    { "path": "./packages/manifest" }
+    { "path": "./packages/manifest" },
+    { "path": "./packages/trust" }
   ]
 }

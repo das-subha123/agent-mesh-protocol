@@ -1,7 +1,7 @@
 # ADD-CORE-00: Identity and Signed Envelopes
 
 **Protocol:** ADD (Agent Discovery, Delegation & Trust)
-**Layer:** Core (substrate for ADD-DELEG, ADD-DISCO, ADD-ATTEST)
+**Layer:** Core (substrate for ADD-DELEG, ADD-DISCO, ADD-TRUST)
 **Version:** 0.1
 **Status:** Draft
 **Wire version string:** `0.1`
@@ -19,7 +19,7 @@ undefined:
 |---|---|---|
 | 1. Discovery | `ADD-DISCO` | How does an agent *find* a service by intent? |
 | 2. Delegation | `ADD-DELEG` | How does an agent *sub-authorize* another agent? |
-| 3. Attestation | `ADD-ATTEST` | How does an agent *know* a peer is trustworthy? |
+| 3. Attestation | `ADD-TRUST` | How does an agent *know* a peer is trustworthy? |
 
 All three reduce to the same two operations: **name an agent**, and **sign a
 structured statement it makes**. This document specifies those operations. It is
@@ -241,7 +241,7 @@ All six fields are **REQUIRED** in a signed envelope.
 |---|---|
 | `add/delegation` | `ADD-DELEG` |
 | `add/manifest` | `ADD-DISCO` |
-| `add/receipt` | `ADD-ATTEST` |
+| `add/receipt` | `ADD-TRUST` |
 
 Third parties defining their own envelope types **MUST** use a namespace they
 control (for example a reverse-DNS prefix, `com.example/my-type`) and **MUST
@@ -364,7 +364,7 @@ secret key for `iss` produced this `payload` at claimed time `iat`*.
 
 It establishes nothing about whether the issuer is entitled to whatever the
 payload requests. Authorization is the job of `ADD-DELEG`; reputation is the job
-of `ADD-ATTEST`. Implementations **MUST NOT** treat a verified envelope as an
+of `ADD-TRUST`. Implementations **MUST NOT** treat a verified envelope as an
 authorized one.
 
 ---

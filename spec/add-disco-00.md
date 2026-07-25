@@ -92,7 +92,7 @@ statement about itself, and nothing else at this version.
 
 Third-party attestations — a registry vouching for an agent, or a marketplace
 asserting an SLA — are explicitly **out of scope**. They are reputation claims,
-they belong to `ADD-ATTEST`, and conflating them with self-description here
+they belong to `ADD-TRUST`, and conflating them with self-description here
 would let a manifest's signature imply endorsement it does not carry.
 
 ### 2.3 Endpoints
@@ -360,7 +360,7 @@ that it has not expired. It establishes nothing about whether the agent is
 competent, honest, solvent, or reachable, and nothing about whether it will
 honor the prices or capabilities it lists.
 
-Nothing in this layer is evidence of good behavior. That is `ADD-ATTEST`'s
+Nothing in this layer is evidence of good behavior. That is `ADD-TRUST`'s
 purpose, and until it exists, a caller's protection is `ADD-DELEG` — bound
 authority and a budget, so that a dishonest agent's upside is capped before it
 is ever contacted.

@@ -1,0 +1,229 @@
+{
+  "vectorSet": "add-trust/receipt-invalid",
+  "spec": "ADD-TRUST-00",
+  "version": "0.1",
+  "description": "Receipts a conformant implementation MUST reject, with the code it MUST report. Verified at now=1750000100.",
+  "verifyAtUnixSeconds": 1750000100,
+  "vectors": [
+    {
+      "name": "self-attestation is structurally meaningless",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "cmd": "invoice/read",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012
+        },
+        "sig": "ui4vdQfYpzImTyuku3yus3Fd0OXQHCy55f2CndhntPiWKcLO6DkSxrA3Jgf8IXUn9v0-YIkkeWlSKYfvLODpADA"
+      },
+      "expectedError": "RECEIPT_SELF_ATTESTED"
+    },
+    {
+      "name": "unknown payload member",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "cmd": "invoice/read",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012,
+          "stars": 5
+        },
+        "sig": "u2ELbK2tXXB9ioLm9XBrGo88dDFJ_dAY1DpnStW5ziVZdyv7GZhN1nz1iyHwUVdY4W9m8a6TS8fjWQim_40NBAQ"
+      },
+      "expectedError": "RECEIPT_MALFORMED"
+    },
+    {
+      "name": "outcome outside the enum",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "cmd": "invoice/read",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "excellent",
+          "at": 1750000012
+        },
+        "sig": "uULJBXfp5lulnlgE7xL5Klkv1VO80pMYkp7rKSSswBjV4_ocddoM2UDnQPIEODHN-q_ptdX71uCiRIB5PXZdTDQ"
+      },
+      "expectedError": "RECEIPT_MALFORMED"
+    },
+    {
+      "name": "wildcard command",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "cmd": "invoice/*",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012
+        },
+        "sig": "uFbTvGhoaoufOEZmnqsUz2cx82TQSn3l-IKFqnhJgSZOQvdDP4Fhy074XuFPECVidkHm0-pFV_JNOfs6vErsJAA"
+      },
+      "expectedError": "RECEIPT_MALFORMED"
+    },
+    {
+      "name": "lowercase settlement currency",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "cmd": "invoice/read",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012,
+          "settled": {
+            "currency": "usd",
+            "amountMinor": 1
+          }
+        },
+        "sig": "uaY_wdk_hhERh0qUHRclkiNkv0VqVNQEKspXthF0PtCvIb3rKi394lq7Iqmzl-q1Pw0nWA00-qhxs3Cl5Fi-oCA"
+      },
+      "expectedError": "RECEIPT_MALFORMED"
+    },
+    {
+      "name": "issuer was never a party: the forged review",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkrqwyXvYmRnnqRi62tEzoNyRg8MyD9rdFKeLxhXDbPteL",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "cmd": "invoice/read",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012
+        },
+        "sig": "u-L29NaLbSv_5A1HaFwJ7x77ApG6SKYN4sipqA4b0hqYQ-Fghejf3WpHugtx-jy0UYMiR23hmuhyKZ_rUjukpCw"
+      },
+      "withInvocation": true,
+      "expectedError": "RECEIPT_NOT_A_PARTY"
+    },
+    {
+      "name": "subject is not the opposing party",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6MkrqwyXvYmRnnqRi62tEzoNyRg8MyD9rdFKeLxhXDbPteL",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "cmd": "invoice/read",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012
+        },
+        "sig": "uR2ZKriePqKh8mp3ShMjUoSrJrgeqY3mp6UD2rFmeNGdjGZyoMfThkK3BLNGwA_ufPynJClfvIN2rj13H77X8Cg"
+      },
+      "withInvocation": true,
+      "expectedError": "RECEIPT_SUBJECT_MISMATCH"
+    },
+    {
+      "name": "scope differs from what was invoked",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "cmd": "invoice/write",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012
+        },
+        "sig": "uGoKD1dqPT_1ZYv7nXHPGrANh3mtzYahyB0OsttNM28PYhlRBipZwGp5s1qEhBqUWhhgGhW05oXIs83G-zMwaAw"
+      },
+      "withInvocation": true,
+      "expectedError": "RECEIPT_SCOPE_MISMATCH"
+    },
+    {
+      "name": "receipt names a different invocation",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+          "inv": "uAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "cmd": "invoice/read",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012
+        },
+        "sig": "uxk26VEMZqlhXv8xllmeRgtIDVOsuafvU9K3XDhPOfR2cMICAABx0ePrmhngMI0xRj-wyRYHDa00J3crgfG2ZBA"
+      },
+      "withInvocation": true,
+      "expectedError": "RECEIPT_INVOCATION_MISMATCH"
+    },
+    {
+      "name": "acknowledgment not signed by the subject",
+      "receipt": {
+        "add": "0.1",
+        "typ": "add/receipt",
+        "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "iat": 1750000012,
+        "payload": {
+          "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "ack": "uXRGL0BVO8n7bu3Sb1BjzJ1KLPWjUmRQFZl-8VU-mBq0",
+          "cmd": "invoice/read",
+          "on": "https://api.acme.test/invoices/42",
+          "outcome": "success",
+          "at": 1750000012,
+          "latencyMs": 412,
+          "response": "uT2lv-ubXrynx5OK-TSXGxcCrAb3lGkna2hPKBFXD8KM",
+          "settled": {
+            "currency": "USD",
+            "amountMinor": 2
+          },
+          "chain": "uvUvOLuPznyCNnPWht9vUq-c_qc0GT3kqyjfMCVryPLw"
+        },
+        "sig": "uovRM5uT-h9B-tKhm5CCxFsUXguQnyKQejfBPq8aDU11z2djFiVrJR5DBJWwhwOuYB7AEI79y0qq6MJypCYezDA"
+      },
+      "withInvocation": true,
+      "ack": {
+        "add": "0.1",
+        "typ": "add/ack",
+        "iss": "did:key:z6MkrqwyXvYmRnnqRi62tEzoNyRg8MyD9rdFKeLxhXDbPteL",
+        "iat": 1750000011,
+        "payload": {
+          "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+          "aud": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+          "at": 1750000011
+        },
+        "sig": "uk22HpdUe77utOdKtRKZCKpq6p8pFx-QCIrhNsSeg14Afkw4bRWyM6MsiZqdTeRE8f5P_fjrPbXXBMrSjxyqKAg"
+      },
+      "expectedError": "ACK_MISMATCH"
+    }
+  ]
+}

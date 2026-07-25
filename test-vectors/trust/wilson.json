@@ -1,0 +1,58 @@
+{
+  "vectorSet": "add-trust/wilson",
+  "spec": "ADD-TRUST-00",
+  "version": "0.1",
+  "description": "Wilson score interval lower bound at z=1.96. Compare with tolerance 1e-9.",
+  "z": 1.96,
+  "tolerance": 1e-9,
+  "vectors": [
+    {
+      "name": "no observations",
+      "successes": 0,
+      "total": 0,
+      "lowerBound": 0
+    },
+    {
+      "name": "zero of one",
+      "successes": 0,
+      "total": 1,
+      "lowerBound": 0
+    },
+    {
+      "name": "one of one is not evidence of perfection",
+      "successes": 1,
+      "total": 1,
+      "lowerBound": 0.206543291
+    },
+    {
+      "name": "one of two",
+      "successes": 1,
+      "total": 2,
+      "lowerBound": 0.094528655
+    },
+    {
+      "name": "five of ten",
+      "successes": 5,
+      "total": 10,
+      "lowerBound": 0.236589594
+    },
+    {
+      "name": "ten of ten",
+      "successes": 10,
+      "total": 10,
+      "lowerBound": 0.722459831
+    },
+    {
+      "name": "ninety-nine of one hundred",
+      "successes": 99,
+      "total": 100,
+      "lowerBound": 0.945512475
+    },
+    {
+      "name": "a thousand of a thousand outranks all of the above",
+      "successes": 1000,
+      "total": 1000,
+      "lowerBound": 0.996173101
+    }
+  ]
+}

@@ -45,8 +45,8 @@ Pre-release. The wire format is versioned `0.1` and may change until `1.0`.
 | **Core** — identity, canonicalization, signed envelopes | [ADD-CORE-00](spec/add-core-00.md) | ✅ | ✅ |
 | **Layer 2** — capability delegation & invocation | [ADD-DELEG-00](spec/add-deleg-00.md) | ✅ | ✅ |
 | **Layer 1a** — manifests & exact-match discovery | [ADD-DISCO-00](spec/add-disco-00.md) | ✅ | ✅ |
+| **Layer 3** — receipts & attestation | [ADD-TRUST-00](spec/add-trust-00.md) | ✅ | ✅ |
 | **Layer 1b** — semantic ranking | planned | — | — |
-| **Layer 3** — attestation & reputation | planned | — | — |
 
 The core ships first because all three layers reduce to the same two
 operations: name an agent by a DID, and sign a structured statement it makes.
@@ -232,6 +232,63 @@ establishes **no** domain at all. Fetching is injected rather than built in, so
 a client inside a private network supplies its own SSRF protections instead of
 inheriting this library's.
 
+### Recording what happened (Layer 3)
+
+Discovery lets agents contact parties no human vetted. Receipts are how that
+becomes an informed choice rather than a capped loss.
+
+The provider acknowledges **at accept time**, before it knows the outcome — so
+it cannot withhold acknowledgment strategically, and a later failure report
+becomes checkable rather than merely alleged:
+
+```ts
+const ack = await issueAck(providerSigner, { inv: invocationDigest, aud: client.did });
+
+const receipt = await issueReceipt(clientSigner, {
+  sub: provider.did,
+  inv: invocationDigest,
+  ack: envelopeDigest(ack),
+  cmd: 'invoice/read',
+  on: 'https://api.example.com/invoices/42',
+  outcome: 'success',
+  latencyMs: 412,
+  response: responseDigest(body),
+});
+```
+
+Receipts are **graded by how corroborated they are**, because a signed claim
+from a stranger who may never have contacted the subject is not evidence:
+
+| Grade | What it proves |
+|---|---|
+| `unattested` | Someone signed a claim. The interaction may never have occurred. |
+| `bound` | The issuer really did address this provider with this command. |
+| `acknowledged` | The subject's own signature attests the interaction. |
+| `mutual` | Both parties filed receipts and they agree. |
+| `disputed` | Both parties filed and they contradict — positive weight nullified. |
+
+**There is no global reputation score.** Whom to believe is a property of the
+observer, not of the network, so scoring requires an explicit weighting policy
+and refuses to run without one:
+
+```ts
+const score = scoreSubject(provider.did, await ledger.about(provider.did), {
+  issuerWeight: weightTrustedIssuers([/* parties you have reason to trust */]),
+});
+
+score.verdict;     // 'scored' | 'insufficient-evidence'
+score.lowerBound;  // Wilson 95% lower bound — rank on this, not on successRate
+```
+
+Ranking on the lower bound is what stops 1-of-1 outranking 998-of-1000: a
+perfect record scores ≈0.21 at one observation, ≈0.72 at ten, ≈0.996 at a
+thousand. And a newcomer returns `insufficient-evidence`, not a low score —
+"we don't know" and "we know they're bad" are different conclusions.
+
+**Read [§9 of the spec](spec/add-trust-00.md) before relying on this.** Receipts
+do not prevent Sybil attacks, whitewashing, or collusion. The only real defence
+is the weighting policy above.
+
 ## Repository layout
 
 ```
@@ -240,6 +297,7 @@ test-vectors/            Normative cross-language conformance vectors
 packages/core/           @agentmesh/core        — identity and envelopes
 packages/delegation/     @agentmesh/delegation  — capability chains
 packages/manifest/       @agentmesh/manifest    — manifests and registries
+packages/trust/          @agentmesh/trust       — receipts and attestation
 python/                  agentmesh              — all layers, one distribution
 scripts/                 Vector generation, crypto validation, interop harness
 ```

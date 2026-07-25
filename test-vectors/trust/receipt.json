@@ -1,0 +1,161 @@
+{
+  "vectorSet": "add-trust/receipt",
+  "spec": "ADD-TRUST-00",
+  "version": "0.1",
+  "description": "A complete interaction: delegation, invocation, acknowledgment, and both parties’ receipts.",
+  "identities": {
+    "client": {
+      "did": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+      "secretKeyHex": "6a359935fb5a6e88b3837b2da2bc7a66dc44c4e3512578f88a2881ffeed4e461"
+    },
+    "provider": {
+      "did": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+      "secretKeyHex": "7e25e30440e8ee6ba4eb920847f996a4229dda0d19e940264197be04a604cd29"
+    },
+    "stranger": {
+      "did": "did:key:z6MkrqwyXvYmRnnqRi62tEzoNyRg8MyD9rdFKeLxhXDbPteL",
+      "secretKeyHex": "ab484145a7e95fb0bcc2c7d501d26f6333eca105556aac9068430c76c7dcd5ed"
+    },
+    "owner": {
+      "did": "did:key:z6MkgsXpP7EJrn4n74RKLUzmGitxUKedLNZKLYX8KW35udNa",
+      "secretKeyHex": "3f893767f3c1d9c194b874b5ce9974196057e28b2f4ebcdbc97cb702766047d5"
+    }
+  },
+  "responseDigests": [
+    {
+      "name": "empty body",
+      "body": "",
+      "digest": "uftbCgl7wchwX40YuTtKraOKrBRCslmaTMPWEuxslQWU"
+    },
+    {
+      "name": "ascii body",
+      "body": "{\"total\":42}",
+      "digest": "uaZPBAQyvQWtrTcAXqE2ozRERMSjjscbBa15FPAA5H4w"
+    },
+    {
+      "name": "unicode body",
+      "body": "café € 😀",
+      "digest": "u2cViXmKlW7X7nEboZIs59Yg6rde6BI_6nJq63mQL0Hw"
+    }
+  ],
+  "interaction": {
+    "delegation": {
+      "add": "0.1",
+      "typ": "add/delegation",
+      "iss": "did:key:z6MkgsXpP7EJrn4n74RKLUzmGitxUKedLNZKLYX8KW35udNa",
+      "iat": 1750000000,
+      "payload": {
+        "aud": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "can": [
+          "invoice/read"
+        ],
+        "on": "https://api.acme.test/invoices/*",
+        "exp": 1750003600,
+        "nonce": "uAAECAwQFBgcICQoLDA0ODw"
+      },
+      "sig": "uCd62eycevl-nTlZ7SgMV6fb2ECtvaqmtHuTcg4e2cSgzMYymu-NgSkIEUz5njWqnKs0h0z8BfyPw2zpwlLhMCw"
+    },
+    "invocation": {
+      "add": "0.1",
+      "typ": "add/invocation",
+      "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+      "iat": 1750000010,
+      "payload": {
+        "aud": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+        "cmd": "invoice/read",
+        "on": "https://api.acme.test/invoices/42",
+        "prf": "uvUvOLuPznyCNnPWht9vUq-c_qc0GT3kqyjfMCVryPLw",
+        "nonce": "uEBESExQVFhcYGRobHB0eHw",
+        "exp": 1750000070
+      },
+      "sig": "uEMO3CqPcZRfb3Z-OjK4I_2Fr8eKpSjrnSYT9HCbBbTc1K8szYu8sVrVmbQURe05pOjeX0pZQkQmxnCjU3qdDBQ"
+    },
+    "invocationDigest": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+    "ack": {
+      "add": "0.1",
+      "typ": "add/ack",
+      "iss": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+      "iat": 1750000011,
+      "payload": {
+        "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+        "aud": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "at": 1750000011
+      },
+      "sig": "uUaWyagYbnkNmYUA5OkN1WtwP3i141dqtb_h4wybyjuM1x27rJbcr30QzVEqz5yZfDUAxkRw-VxadvbV6aFS7Dg"
+    },
+    "ackDigest": "uXRGL0BVO8n7bu3Sb1BjzJ1KLPWjUmRQFZl-8VU-mBq0",
+    "response": "{\"invoiceId\":42,\"total\":1999}",
+    "responseDigest": "uT2lv-ubXrynx5OK-TSXGxcCrAb3lGkna2hPKBFXD8KM",
+    "clientReceipt": {
+      "add": "0.1",
+      "typ": "add/receipt",
+      "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+      "iat": 1750000012,
+      "payload": {
+        "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+        "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+        "ack": "uXRGL0BVO8n7bu3Sb1BjzJ1KLPWjUmRQFZl-8VU-mBq0",
+        "cmd": "invoice/read",
+        "on": "https://api.acme.test/invoices/42",
+        "outcome": "success",
+        "at": 1750000012,
+        "latencyMs": 412,
+        "response": "uT2lv-ubXrynx5OK-TSXGxcCrAb3lGkna2hPKBFXD8KM",
+        "settled": {
+          "currency": "USD",
+          "amountMinor": 2
+        },
+        "chain": "uvUvOLuPznyCNnPWht9vUq-c_qc0GT3kqyjfMCVryPLw"
+      },
+      "sig": "uovRM5uT-h9B-tKhm5CCxFsUXguQnyKQejfBPq8aDU11z2djFiVrJR5DBJWwhwOuYB7AEI79y0qq6MJypCYezDA"
+    },
+    "clientReceiptDigest": "u-IaQIB3HEn5lTvrytCAdjctlueexxXAfDmMVGHURmDc",
+    "providerReceipt": {
+      "add": "0.1",
+      "typ": "add/receipt",
+      "iss": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+      "iat": 1750000012,
+      "payload": {
+        "sub": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+        "cmd": "invoice/read",
+        "on": "https://api.acme.test/invoices/42",
+        "outcome": "success",
+        "at": 1750000012,
+        "response": "uT2lv-ubXrynx5OK-TSXGxcCrAb3lGkna2hPKBFXD8KM"
+      },
+      "sig": "uL-aO5aiul_z6Ekjxhs3P4oRXfVBy3cqSfCtt4mVxOasMdZIOtFliiLfLacCZXqmV-NetdAKhcKaQwrDBwpFJDQ"
+    },
+    "providerReceiptDigest": "ulztJ0Og7hS_wVcuaSm6A9PW90on9_Fi_aWUYz84Q9VI",
+    "providerDisputes": {
+      "add": "0.1",
+      "typ": "add/receipt",
+      "iss": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+      "iat": 1750000013,
+      "payload": {
+        "sub": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+        "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+        "cmd": "invoice/read",
+        "on": "https://api.acme.test/invoices/42",
+        "outcome": "failure",
+        "at": 1750000012
+      },
+      "sig": "utLCeXNZEfCDxo1rzjeXFr2p7vqZAoaSGRDYkONadK_enBtKQqTQDX0MyQH07pCNTXxkw1kk1x-jlpeYveaQeBg"
+    },
+    "faultNoAck": {
+      "add": "0.1",
+      "typ": "add/receipt",
+      "iss": "did:key:z6MkwW5gvuwWfLZuLtNcqVQjdfm5YKWZcS7UcWzPfzeEHQr1",
+      "iat": 1750000080,
+      "payload": {
+        "sub": "did:key:z6Mkpq4WbZq8GMqQGHfer1EBkDShNgf8xANDF95cWzUXktKy",
+        "inv": "uF2QelZjjsyQdxULbK6eu7luacA1SGemPzSfZKUVmqAA",
+        "cmd": "invoice/read",
+        "on": "https://api.acme.test/invoices/42",
+        "outcome": "timeout",
+        "at": 1750000080
+      },
+      "sig": "uQ1AuIsxRXRvoAjBrz-RuyAsvuo5AKi3qZH1Nb9HqMPOmRNbZL8H-kxvxhDNdNjsLVmW26ZFDq1OraYeaO42zDw"
+    }
+  }
+}
