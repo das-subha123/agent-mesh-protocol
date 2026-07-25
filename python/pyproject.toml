@@ -27,8 +27,10 @@ dependencies = ["cryptography>=42"]
 # LangChain at runtime. It is installed for tests so CI actually exercises the
 # real package — the adapter tests use importorskip, and without this they
 # would skip silently and report green while verifying nothing.
-dev = ["pytest>=8", "langchain-core>=1.0"]
+dev = ["pytest>=8", "langchain-core>=1.0", "starlette>=0.37", "httpx>=0.27"]
 langchain = ["langchain-core>=1.0"]
+# The ASGI middleware imports nothing from Starlette; it is here for tests.
+server = ["starlette>=0.37"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agentmesh"]

@@ -147,6 +147,16 @@ export interface GuardedCallResult {
   readonly output: unknown;
   readonly outcome: Outcome;
   readonly invocationDigest: string;
+  /**
+   * The invocation envelope that was sent.
+   *
+   * Returned because grading any receipt for this interaction requires it
+   * (ADD-TRUST-00 §6.1) — without it a caller holding both parties' receipts
+   * still could not establish that they describe the same real interaction.
+   */
+  readonly invocation: unknown;
+  /** The delegation chain that was sent, after narrowing. */
+  readonly chain: unknown;
   /** This agent's own receipt, always minted. */
   readonly receipt: unknown;
   /** The provider's acknowledgment, when it returned one. */
@@ -382,6 +392,8 @@ export async function guardedCall(
     output: response?.output,
     outcome,
     invocationDigest,
+    invocation,
+    chain: callChain,
     receipt,
     ack,
     providerReceipt,

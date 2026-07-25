@@ -15,7 +15,7 @@
   "scripts": {
     "build": "tsc --build",
     "clean": "tsc --build --clean",
-    "test": "npm run build && node scripts/run-tests.mjs && npm run demo && npm run demo:langchain",
+    "test": "npm run build && node scripts/run-tests.mjs && npm run demo && npm run demo:langchain && npm run demo:closed-loop",
     "test:py": "cd python && python -m pytest -q",
     "test:all": "npm test && npm run test:py && npm run interop",
     "demo": "npm run build && node examples/end-to-end/walkthrough.mjs",
@@ -27,7 +27,8 @@
     "interop:disco": "npm run build && node scripts/interop-disco.mjs emit .interop-disco-ts.json 60 && python scripts/interop-disco.py check .interop-disco-ts.json && python scripts/interop-disco.py emit .interop-disco-py.json 60 && node scripts/interop-disco.mjs check .interop-disco-py.json",
     "interop:core": "npm run build && node scripts/interop.mjs emit .interop-ts.json 150 && python scripts/interop.py check .interop-ts.json && python scripts/interop.py emit .interop-py.json 150 && node scripts/interop.mjs check .interop-py.json",
     "interop:deleg": "npm run build && node scripts/interop-deleg.mjs emit .interop-deleg-ts.json 60 && python scripts/interop-deleg.py check .interop-deleg-ts.json && python scripts/interop-deleg.py emit .interop-deleg-py.json 60 && node scripts/interop-deleg.mjs check .interop-deleg-py.json",
-    "demo:langchain": "npm run build && node examples/langchain/guarded-tool.mjs"
+    "demo:langchain": "npm run build && node examples/langchain/guarded-tool.mjs",
+    "demo:closed-loop": "npm run build && node examples/closed-loop/client-and-server.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

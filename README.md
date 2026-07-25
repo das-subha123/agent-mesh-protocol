@@ -367,6 +367,50 @@ The adapter imports nothing from LangChain at runtime, so it adds no
 dependencies and does not churn with LangChain releases. It is verified against
 the real `@langchain/core` and `langchain-core` in CI.
 
+## Enforcing it on the provider side
+
+One middleware turns an ordinary service into one that verifies:
+
+```ts
+import { createAddMiddleware, addContext } from '@agentmesh/server';
+
+app.use('/v1', createAddMiddleware({
+  signer: acme,
+  trustedRoots: [acme.did],   // required — no default trusts everyone
+  nonceStore,
+  ledger,
+  autoReceipt: true,
+}));
+
+app.post('/v1/invoice', (req, res) => {
+  addContext(req).clientDid;   // verified, not asserted
+  res.json({ total: 1999 });
+});
+```
+
+```python
+app.add_middleware(ADDVerificationMiddleware, options=ProviderOptions(
+    signer=acme, trusted_roots=[acme.did], nonce_store=nonces,
+), auto_receipt=True)
+```
+
+A request reaches the handler only if its chain descends from a trusted root,
+its invocation is signed by the chain's holder, its **argument digest matches
+the body actually received**, and its nonce has not been seen. Anything else
+gets an RFC 7807 problem document — `401` when fresh credentials might help,
+`403` when they would not, `409` for a replay.
+
+**The acknowledgment is signed at accept time, before the handler runs** — so it
+reaches the client even if the handler throws or hangs. That ordering is the
+whole point (ADD-TRUST-00 §3.1): a provider that only signs completed work
+leaves its own failures unrecorded and its clients unable to evidence them.
+
+See the loop close, client and server together: `npm run demo:closed-loop`.
+
+Bindings for Express/connect, fetch handlers (Deno, Bun, Workers, Next.js), and
+ASGI (FastAPI, Starlette). None of them import the framework — a request and a
+response are structural, so there is no dependency to churn.
+
 ## Repository layout
 
 ```
@@ -378,9 +422,11 @@ packages/manifest/       @agentmesh/manifest    — manifests and registries
 packages/trust/          @agentmesh/trust       — receipts and attestation
 packages/cli/            @agentmesh/cli         — agent-mesh command line tool
 packages/adapters/       @agentmesh/langchain   — client-side framework adapters
+                         @agentmesh/server      — provider-side middleware
 python/                  agentmesh              — all layers, one distribution
 examples/end-to-end/     Runnable, asserted walkthrough of all four layers
 examples/langchain/      Guarding a real LangChain tool
+examples/closed-loop/    Guarded client calling an enforcing server
 scripts/                 Vector generation, crypto validation, interop harness
 ```
 

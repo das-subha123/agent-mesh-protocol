@@ -178,6 +178,11 @@ class GuardedCallResult:
     output: Any
     outcome: str
     invocation_digest: str
+    #: The invocation envelope that was sent. Grading any receipt for this
+    #: interaction requires it (ADD-TRUST-00 §6.1).
+    invocation: dict[str, Any] | None = None
+    #: The delegation chain that was sent, after narrowing.
+    chain: list[dict[str, Any]] | None = None
     #: This agent's own receipt, always minted.
     receipt: dict[str, Any] = field(default_factory=dict)
     #: The provider's acknowledgment, when it returned one.
@@ -364,6 +369,8 @@ def guarded_call(tool_input: Any, options: GuardOptions) -> GuardedCallResult:
         output=None if response is None else response.output,
         outcome=outcome,
         invocation_digest=invocation_digest,
+        invocation=invocation,
+        chain=call_chain,
         receipt=receipt,
         ack=ack,
         provider_receipt=provider_receipt,
