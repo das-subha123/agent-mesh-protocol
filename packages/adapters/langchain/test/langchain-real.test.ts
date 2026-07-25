@@ -15,9 +15,9 @@ import assert from 'node:assert/strict';
 import { DynamicStructuredTool, StructuredTool, isLangChainTool } from '@langchain/core/tools';
 import { z } from 'zod';
 
-import { createSigner, generateKeyPair } from '@agentmesh/core';
-import { InMemoryConsumptionLedger, budget, decodeToken, issueDelegation } from '@agentmesh/delegation';
-import { InMemoryAttestationLedger } from '@agentmesh/trust';
+import { createSigner, generateKeyPair } from '@add-mesh/core';
+import { InMemoryConsumptionLedger, budget, decodeToken, issueDelegation } from '@add-mesh/delegation';
+import { InMemoryAttestationLedger } from '@add-mesh/trust';
 
 import { HEADER_DELEGATION, wrapAddTool, type AddTransport } from '../src/index.js';
 

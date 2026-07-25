@@ -1,5 +1,5 @@
 {
-  "name": "@agentmesh/langchain",
+  "name": "@add-mesh/langchain",
   "version": "0.1.0",
   "description": "ADD Protocol client-side adapter: give any LangChain tool a budget cap, bounded authority, and an audit trail",
   "license": "Apache-2.0",
@@ -20,9 +20,9 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@agentmesh/core": "0.1.0",
-    "@agentmesh/delegation": "0.1.0",
-    "@agentmesh/trust": "0.1.0"
+    "@add-mesh/core": "0.1.0",
+    "@add-mesh/delegation": "0.1.0",
+    "@add-mesh/trust": "0.1.0"
   },
   "devDependencies": {
     "@langchain/core": "^1.2.3",

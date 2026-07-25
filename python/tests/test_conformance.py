@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from agentmesh.core import (
+from add_mesh.core import (
     AddError,
     canonicalize,
     create_signer,

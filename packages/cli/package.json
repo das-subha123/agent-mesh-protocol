@@ -1,11 +1,11 @@
 {
-  "name": "@agentmesh/cli",
+  "name": "@add-mesh/cli",
   "version": "0.1.0",
   "description": "ADD Protocol command line tool: identity scaffolding, envelope inspection, and a local mesh daemon",
   "license": "Apache-2.0",
   "type": "module",
   "bin": {
-    "agent-mesh": "./dist/src/bin.js"
+    "add-mesh": "./dist/src/bin.js"
   },
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -23,9 +23,9 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@agentmesh/core": "0.1.0",
-    "@agentmesh/delegation": "0.1.0",
-    "@agentmesh/manifest": "0.1.0",
-    "@agentmesh/trust": "0.1.0"
+    "@add-mesh/core": "0.1.0",
+    "@add-mesh/delegation": "0.1.0",
+    "@add-mesh/manifest": "0.1.0",
+    "@add-mesh/trust": "0.1.0"
   }
 }

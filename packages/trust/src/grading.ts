@@ -8,8 +8,8 @@
  * establishes a great deal.
  */
 
-import { AddError, envelopeDigest, verifyEnvelope, type JsonValue } from '@agentmesh/core';
-import { INVOCATION_TYPE } from '@agentmesh/delegation';
+import { AddError, envelopeDigest, verifyEnvelope, type JsonValue } from '@add-mesh/core';
+import { INVOCATION_TYPE } from '@add-mesh/delegation';
 
 import { verifyAck, type VerifiedAck, type VerifiedReceipt } from './receipt.js';
 

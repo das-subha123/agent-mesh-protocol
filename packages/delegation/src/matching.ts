@@ -7,7 +7,7 @@
  * be exhaustively enumerable rather than clever.
  */
 
-import { AddError } from '@agentmesh/core';
+import { AddError } from '@add-mesh/core';
 
 /** Ability segments are restricted so that no separator can be smuggled in. */
 const SEGMENT = /^[A-Za-z0-9._-]+$/;

@@ -15,8 +15,8 @@ import {
   type JsonValue,
   type SignedEnvelope,
   type Signer,
-} from '@agentmesh/core';
-import { assertAbility, assertResource } from '@agentmesh/delegation';
+} from '@add-mesh/core';
+import { assertAbility, assertResource } from '@add-mesh/delegation';
 
 /** Envelope type for a manifest. */
 export const MANIFEST_TYPE = 'add/manifest';

@@ -12,10 +12,10 @@ import assert from 'node:assert/strict';
 import { DynamicStructuredTool } from '@langchain/core/tools';
 import { z } from 'zod';
 
-import { createSigner, generateKeyPair } from '@agentmesh/core';
-import { InMemoryConsumptionLedger, budget, issueDelegation } from '@agentmesh/delegation';
-import { InMemoryAttestationLedger, scoreSubject, weightTrustedIssuers } from '@agentmesh/trust';
-import { wrapAddTool } from '@agentmesh/langchain';
+import { createSigner, generateKeyPair } from '@add-mesh/core';
+import { InMemoryConsumptionLedger, budget, issueDelegation } from '@add-mesh/delegation';
+import { InMemoryAttestationLedger, scoreSubject, weightTrustedIssuers } from '@add-mesh/trust';
+import { wrapAddTool } from '@add-mesh/langchain';
 
 const colour = process.env.NO_COLOR === undefined && process.stdout.isTTY === true;
 const c = (code, text) => (colour ? `[${code}m${text}[0m` : text);
@@ -131,4 +131,4 @@ console.log(dim('    · authority narrowed to one ability on one concrete resour
 console.log(dim('    · spend capped in integer minor units, checked before the call'));
 console.log(dim('    · a signed receipt for every attempt, successes and failures alike'));
 console.log(dim('\n  Not enforced here: whether the service honours any of it.'));
-console.log(dim('  That needs the provider to verify — see `agent-mesh dev`.\n'));
+console.log(dim('  That needs the provider to verify — see `add-mesh dev`.\n'));

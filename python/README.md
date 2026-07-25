@@ -1,4 +1,4 @@
-# agentmesh
+# add-mesh
 
 Python reference implementation of the **ADD Protocol** (Agent Discovery,
 Delegation & Trust) — an open overlay for the Agentic Web that adds discovery,
@@ -10,13 +10,13 @@ conformance vectors live in [`test-vectors/`](../test-vectors).
 ## Install
 
 ```bash
-pip install agentmesh
+pip install add-mesh
 ```
 
 ## Usage
 
 ```python
-from agentmesh.core import generate_signer, sign_envelope, verify_envelope
+from add_mesh.core import generate_signer, sign_envelope, verify_envelope
 
 key_pair, signer = generate_signer()
 print(key_pair.did)  # did:key:z6Mk...
@@ -41,7 +41,7 @@ to what the payload requests — that is the delegation layer's job.
 identity can live in a KMS or HSM rather than in local memory:
 
 ```python
-from agentmesh.core import Signer
+from add_mesh.core import Signer
 
 class KmsSigner:
     @property

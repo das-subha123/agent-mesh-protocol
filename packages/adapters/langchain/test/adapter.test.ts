@@ -11,7 +11,7 @@
 import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createSigner, envelopeDigest, generateKeyPair, isAddError, type AddError } from '@agentmesh/core';
+import { createSigner, envelopeDigest, generateKeyPair, isAddError, type AddError } from '@add-mesh/core';
 import {
   InMemoryConsumptionLedger,
   InMemoryNonceStore,
@@ -20,8 +20,8 @@ import {
   issueDelegation,
   verifyInvocation,
   type DelegationChain,
-} from '@agentmesh/delegation';
-import { InMemoryAttestationLedger, issueAck } from '@agentmesh/trust';
+} from '@add-mesh/delegation';
+import { InMemoryAttestationLedger, issueAck } from '@add-mesh/trust';
 
 import {
   HEADER_ACK,
@@ -374,7 +374,7 @@ describe('guarded call', () => {
         at: NOW + 11,
         iat: NOW + 11,
       });
-      const { encodeToken } = await import('@agentmesh/delegation');
+      const { encodeToken } = await import('@add-mesh/delegation');
       return {
         output: { ok: true },
         body: '{"ok":true}',
@@ -411,7 +411,7 @@ describe('guarded call', () => {
         at: NOW + 11,
         iat: NOW + 11,
       });
-      const { encodeToken } = await import('@agentmesh/delegation');
+      const { encodeToken } = await import('@add-mesh/delegation');
       return { output: {}, headers: { [HEADER_ACK]: encodeToken(ack) } };
     };
 

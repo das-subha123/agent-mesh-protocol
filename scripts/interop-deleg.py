@@ -21,12 +21,12 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python" / "src"))
 
-from agentmesh.core import (  # noqa: E402
+from add_mesh.core import (  # noqa: E402
     create_signer,
     envelope_digest,
     key_pair_from_secret_key,
 )
-from agentmesh.delegation import (  # noqa: E402
+from add_mesh.delegation import (  # noqa: E402
     InMemoryConsumptionLedger,
     InMemoryNonceStore,
     arguments_digest,

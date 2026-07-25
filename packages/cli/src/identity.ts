@@ -18,10 +18,10 @@ import {
   generateKeyPair,
   importSecretKey,
   type KeyPair,
-} from '@agentmesh/core';
+} from '@add-mesh/core';
 
 /** Directory, relative to a project root, holding local agent state. */
-export const STATE_DIR = '.agentmesh';
+export const STATE_DIR = '.add-mesh';
 
 /** File within {@link STATE_DIR} holding the identity. */
 export const IDENTITY_FILE = 'identity.json';
@@ -82,7 +82,7 @@ export function loadIdentity(root: string): { identity: StoredIdentity; keyPair:
   if (!existsSync(path)) {
     throw new AddError(
       'CLI_NO_IDENTITY',
-      `no agent identity at ${path}. Run "agent-mesh init" to create one.`,
+      `no agent identity at ${path}. Run "add-mesh init" to create one.`,
       { path },
     );
   }

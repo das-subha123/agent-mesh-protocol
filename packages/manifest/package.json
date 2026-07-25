@@ -1,5 +1,5 @@
 {
-  "name": "@agentmesh/manifest",
+  "name": "@add-mesh/manifest",
   "version": "0.1.0",
   "description": "ADD Protocol Layer 1 (Phase A): signed agent manifests, well-known/DNS resolution, and exact-match registries",
   "license": "Apache-2.0",
@@ -20,7 +20,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@agentmesh/core": "0.1.0",
-    "@agentmesh/delegation": "0.1.0"
+    "@add-mesh/core": "0.1.0",
+    "@add-mesh/delegation": "0.1.0"
   }
 }

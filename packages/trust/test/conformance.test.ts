@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { createSigner, keyPairFromSecretKey, isAddError, type AddError } from '@agentmesh/core';
+import { createSigner, keyPairFromSecretKey, isAddError, type AddError } from '@add-mesh/core';
 
 import {
   InMemoryAttestationLedger,

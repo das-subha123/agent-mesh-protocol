@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentmesh"
+name = "add-mesh"
 version = "0.1.0"
 description = "ADD Protocol — an open discovery, delegation, and trust overlay for the Agentic Web"
 readme = "README.md"
@@ -36,7 +36,7 @@ server = ["starlette>=0.37"]
 crewai = ["crewai>=1.0"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agentmesh"]
+packages = ["src/add_mesh"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

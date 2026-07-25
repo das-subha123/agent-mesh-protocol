@@ -85,9 +85,9 @@ npm run demo
 Scaffold your own agent — an Ed25519 identity and a signed `agent.json`:
 
 ```bash
-npx agent-mesh init --name "Invoice Agent" --domain acme.example --ability invoice/read
-npx agent-mesh inspect --file .well-known/agent.json
-npx agent-mesh dev          # local registry, verifier, and ledger on :4000
+npx add-mesh init --name "Invoice Agent" --domain acme.example --ability invoice/read
+npx add-mesh inspect --file .well-known/agent.json
+npx add-mesh dev          # local registry, verifier, and ledger on :4000
 ```
 
 `inspect` reports what an artifact proves **and what it doesn't** — that a
@@ -100,11 +100,11 @@ domain. It exits non-zero on a bad signature, so it works as a CI gate.
 ### TypeScript
 
 ```bash
-npm install @agentmesh/core
+npm install @add-mesh/core
 ```
 
 ```ts
-import { generateSigner, signEnvelope, verifyEnvelope } from '@agentmesh/core';
+import { generateSigner, signEnvelope, verifyEnvelope } from '@add-mesh/core';
 
 const { keyPair, signer } = generateSigner();
 console.log(keyPair.did); // did:key:z6Mk...
@@ -121,11 +121,11 @@ const { issuer, payload } = await verifyEnvelope(envelope);
 ### Python
 
 ```bash
-pip install agentmesh
+pip install add-mesh
 ```
 
 ```python
-from agentmesh.core import generate_signer, sign_envelope, verify_envelope
+from add_mesh.core import generate_signer, sign_envelope, verify_envelope
 
 key_pair, signer = generate_signer()
 print(key_pair.did)  # did:key:z6Mk...
@@ -148,7 +148,7 @@ to whatever it requests. Authorization is Layer 2's job.
 An agent grants a strict subset of what it holds. Every link can only narrow:
 
 ```ts
-import { issueDelegation, attenuateDelegation, verifyChain, budget } from '@agentmesh/delegation';
+import { issueDelegation, attenuateDelegation, verifyChain, budget } from '@add-mesh/delegation';
 
 // The owner grants Agent A read access to its invoices, capped at $5.
 const root = await issueDelegation(ownerSigner, {
@@ -210,7 +210,7 @@ await verifyInvocation(invocation, chain, {
 An agent publishes a signed manifest at `https://<domain>/.well-known/agent.json`:
 
 ```ts
-import { issueManifest, resolveManifestFromDomain } from '@agentmesh/manifest';
+import { issueManifest, resolveManifestFromDomain } from '@add-mesh/manifest';
 
 const manifest = await issueManifest(signer, {
   name: 'Acme Invoice Agent',
@@ -320,7 +320,7 @@ Wrap an existing tool. It stays a LangChain tool — `instanceof` still holds, s
 agent executors accept it unchanged:
 
 ```ts
-import { wrapAddTool } from '@agentmesh/langchain';
+import { wrapAddTool } from '@add-mesh/langchain';
 
 const guarded = wrapAddTool(invoiceTool, {
   signer,                        // this agent's identity
@@ -337,7 +337,7 @@ await guarded.invoke({ id: 42 });   // called exactly as before
 ```
 
 ```python
-from agentmesh.adapters.langchain import GuardOptions, Budget, wrap_add_tool
+from add_mesh.adapters.langchain import GuardOptions, Budget, wrap_add_tool
 
 guarded = wrap_add_tool(invoice_tool, GuardOptions(
     signer=signer, chain=chain, provider=acme_did,
@@ -352,7 +352,7 @@ Run it: `npm run demo:langchain`.
 CrewAI works the same way, over its own call convention:
 
 ```python
-from agentmesh.adapters.crewai import GuardOptions, Budget, wrap_add_tool
+from add_mesh.adapters.crewai import GuardOptions, Budget, wrap_add_tool
 
 guarded = wrap_add_tool(read_invoice_tool, GuardOptions(
     signer=signer, chain=chain, provider=acme_did,
@@ -381,7 +381,7 @@ narrowed to one ability on one concrete resource, spend capped *before* the call
 is made, and a signed receipt for every attempt including the failures.
 
 **What it cannot do alone:** make an indifferent service honour any of it. That
-needs the provider to verify — `agent-mesh dev` is a local one that does. The
+needs the provider to verify — `add-mesh dev` is a local one that does. The
 adapter is the client half, and says so rather than implying more.
 
 The adapter imports nothing from LangChain at runtime, so it adds no
@@ -393,7 +393,7 @@ the real `@langchain/core` and `langchain-core` in CI.
 One middleware turns an ordinary service into one that verifies:
 
 ```ts
-import { createAddMiddleware, addContext } from '@agentmesh/server';
+import { createAddMiddleware, addContext } from '@add-mesh/server';
 
 app.use('/v1', createAddMiddleware({
   signer: acme,
@@ -437,14 +437,14 @@ response are structural, so there is no dependency to churn.
 ```
 spec/                    Normative specifications (RFC-style)
 test-vectors/            Normative cross-language conformance vectors
-packages/core/           @agentmesh/core        — identity and envelopes
-packages/delegation/     @agentmesh/delegation  — capability chains
-packages/manifest/       @agentmesh/manifest    — manifests and registries
-packages/trust/          @agentmesh/trust       — receipts and attestation
-packages/cli/            @agentmesh/cli         — agent-mesh command line tool
-packages/adapters/       @agentmesh/langchain   — client-side framework adapters
-                         @agentmesh/server      — provider-side middleware
-python/                  agentmesh              — all layers, plus langchain
+packages/core/           @add-mesh/core        — identity and envelopes
+packages/delegation/     @add-mesh/delegation  — capability chains
+packages/manifest/       @add-mesh/manifest    — manifests and registries
+packages/trust/          @add-mesh/trust       — receipts and attestation
+packages/cli/            @add-mesh/cli         — add-mesh command line tool
+packages/adapters/       @add-mesh/langchain   — client-side framework adapters
+                         @add-mesh/server      — provider-side middleware
+python/                  add-mesh               — all layers, plus langchain
                                                   and crewai adapters
 examples/end-to-end/     Runnable, asserted walkthrough of all four layers
 examples/langchain/      Guarding a real LangChain tool

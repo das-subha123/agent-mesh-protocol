@@ -1,5 +1,5 @@
 /**
- * `@agentmesh/server` — ADD Protocol provider-side middleware.
+ * `@add-mesh/server` — ADD Protocol provider-side middleware.
  *
  * The enforcing half. The client adapter narrows what a call may do and records
  * what happened; none of that binds a service until the service checks. This is

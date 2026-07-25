@@ -12,8 +12,8 @@ from typing import Any
 
 import pytest
 
-from agentmesh.core import create_signer, envelope_digest, generate_key_pair
-from agentmesh.delegation import (
+from add_mesh.core import create_signer, envelope_digest, generate_key_pair
+from add_mesh.delegation import (
     InMemoryConsumptionLedger,
     InMemoryNonceStore,
     budget,
@@ -22,20 +22,20 @@ from agentmesh.delegation import (
     issue_delegation,
     issue_invocation,
 )
-from agentmesh.trust import (
+from add_mesh.trust import (
     InMemoryAttestationLedger,
     issue_receipt,
     verify_ack,
     verify_receipt,
 )
-from agentmesh.server import (
+from add_mesh.server import (
     HEADER_ACK,
     HEADER_RECEIPT,
     ProviderOptions,
     add_context,
     status_for_code,
 )
-from agentmesh.server.asgi import ADDVerificationMiddleware
+from add_mesh.server.asgi import ADDVerificationMiddleware
 
 starlette_applications = pytest.importorskip("starlette.applications")
 starlette_responses = pytest.importorskip("starlette.responses")

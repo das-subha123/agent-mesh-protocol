@@ -1,5 +1,5 @@
 /**
- * `@agentmesh/manifest` — ADD Protocol Layer 1, Phase A.
+ * `@add-mesh/manifest` — ADD Protocol Layer 1, Phase A.
  *
  * Signed agent manifests, well-known and DNS resolution, and exact-match
  * registries. No embeddings, no vector index, no ML dependency: a developer can

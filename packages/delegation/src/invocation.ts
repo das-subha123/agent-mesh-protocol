@@ -23,7 +23,7 @@ import {
   type JsonValue,
   type SignedEnvelope,
   type Signer,
-} from '@agentmesh/core';
+} from '@add-mesh/core';
 
 import { verifyChain, type EffectiveGrant, type VerifyChainOptions } from './chain.js';
 import { assertAbility, isConcreteAbility, isConcreteResource, assertResource } from './matching.js';

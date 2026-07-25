@@ -6,8 +6,8 @@
  * ordering is a separate, optional layer over the candidate set produced here.
  */
 
-import { AddError, nowSeconds } from '@agentmesh/core';
-import { permitsAbility, permitsResource } from '@agentmesh/delegation';
+import { AddError, nowSeconds } from '@add-mesh/core';
+import { permitsAbility, permitsResource } from '@add-mesh/delegation';
 
 import {
   verifyManifest,

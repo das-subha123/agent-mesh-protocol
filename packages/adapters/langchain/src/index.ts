@@ -1,5 +1,5 @@
 /**
- * `@agentmesh/langchain` — ADD Protocol client-side adapter.
+ * `@add-mesh/langchain` — ADD Protocol client-side adapter.
  *
  * Gives an existing LangChain tool bounded authority, a spend cap in integer
  * minor units, and a signed audit trail, without rewriting the agent loop.
@@ -8,7 +8,7 @@
  * do, scopes the credential to a fresh key that expires with the call, and
  * records a receipt for every attempt including the failures. It cannot make an
  * indifferent service honour any of that — for the enforcing half, the service
- * must verify, which `agent-mesh dev` does locally.
+ * must verify, which `add-mesh dev` does locally.
  */
 
 export {

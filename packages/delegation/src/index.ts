@@ -1,5 +1,5 @@
 /**
- * `@agentmesh/delegation` — ADD Protocol Layer 2: capability delegation.
+ * `@add-mesh/delegation` — ADD Protocol Layer 2: capability delegation.
  *
  * Lets an agent grant a strict subset of its own authority to another agent,
  * bounded in time, scope, and budget, verifiable offline by the service that

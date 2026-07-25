@@ -8,7 +8,7 @@
  * instead of inheriting whatever this library would have done.
  */
 
-import { AddError } from '@agentmesh/core';
+import { AddError } from '@add-mesh/core';
 
 import {
   WELL_KNOWN_PATH,

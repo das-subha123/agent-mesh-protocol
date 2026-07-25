@@ -6,7 +6,7 @@
  * consult a ledger keyed by the chain's root delegation digest.
  */
 
-import { AddError } from '@agentmesh/core';
+import { AddError } from '@add-mesh/core';
 
 import type { ConsumptionLimits } from './caveats.js';
 

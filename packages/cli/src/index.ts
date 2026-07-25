@@ -1,7 +1,7 @@
 /**
- * `@agentmesh/cli` — the ADD Protocol command line tool.
+ * `@add-mesh/cli` — the ADD Protocol command line tool.
  *
- * Exported programmatically as well as via the `agent-mesh` binary, so the
+ * Exported programmatically as well as via the `add-mesh` binary, so the
  * local mesh daemon can be started from a test or an example script without
  * spawning a process.
  */

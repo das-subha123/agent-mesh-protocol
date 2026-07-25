@@ -1,5 +1,5 @@
 {
-  "name": "@agentmesh/core",
+  "name": "@add-mesh/core",
   "version": "0.1.0",
   "description": "ADD Protocol core primitives: Ed25519 identity, did:key, JCS canonicalization, and signed envelopes",
   "license": "Apache-2.0",

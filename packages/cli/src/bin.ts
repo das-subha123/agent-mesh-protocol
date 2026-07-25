@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * `agent-mesh` entry point.
+ * `add-mesh` entry point.
  *
  * Argument parsing uses `node:util` rather than a dependency, so installing the
  * CLI pulls in nothing beyond the ADD packages themselves.
@@ -9,7 +9,7 @@
 import { parseArgs } from 'node:util';
 import { readFileSync } from 'node:fs';
 
-import { generateKeyPair, exportSecretKey, isAddError } from '@agentmesh/core';
+import { generateKeyPair, exportSecretKey, isAddError } from '@add-mesh/core';
 
 import { renderDevBanner, startDevServer } from './commands/dev.js';
 import { inspectArtifact, parseArtifact, renderInspect } from './commands/inspect.js';
@@ -17,10 +17,10 @@ import { renderInit, renderKeygen, runInit } from './commands/init.js';
 import { style } from './output.js';
 
 const USAGE = `
-${style.bold('agent-mesh')} — ADD Protocol command line tool
+${style.bold('add-mesh')} — ADD Protocol command line tool
 
 ${style.bold('Usage')}
-  agent-mesh <command> [options]
+  add-mesh <command> [options]
 
 ${style.bold('Commands')}
   init                 Scaffold an identity and a signed agent.json
@@ -49,10 +49,10 @@ ${style.bold('dev')}
   --host <addr>        Address to bind                (default: 127.0.0.1)
 
 ${style.bold('Examples')}
-  agent-mesh init --name "Invoice Agent" --domain acme.example
-  agent-mesh inspect --file ./.well-known/agent.json
-  cat chain.json | agent-mesh inspect
-  agent-mesh dev --port 4000
+  add-mesh init --name "Invoice Agent" --domain acme.example
+  add-mesh inspect --file ./.well-known/agent.json
+  cat chain.json | add-mesh inspect
+  add-mesh dev --port 4000
 `;
 
 async function readStdin(): Promise<string> {
@@ -70,7 +70,7 @@ async function main(argv: readonly string[]): Promise<number> {
   }
 
   if (command === '--version' || command === '-v' || command === 'version') {
-    process.stdout.write('agent-mesh 0.1.0 (ADD 0.1)\n');
+    process.stdout.write('add-mesh 0.1.0 (ADD 0.1)\n');
     return 0;
   }
 

@@ -1,5 +1,5 @@
 /**
- * `@agentmesh/core` — identity and signing primitives for the ADD Protocol.
+ * `@add-mesh/core` — identity and signing primitives for the ADD Protocol.
  *
  * ADD (Agent Discovery, Delegation & Trust) is an overlay that sits above A2A
  * and MCP. Its three layers — discovery, capability delegation, and attestation

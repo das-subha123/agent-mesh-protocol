@@ -2,7 +2,7 @@
  * Terminal output helpers.
  *
  * Zero dependencies, and colour is opt-out via `NO_COLOR` and automatically
- * disabled when stdout is not a TTY — so piping `agent-mesh inspect` into
+ * disabled when stdout is not a TTY — so piping `add-mesh inspect` into
  * another tool yields clean text rather than escape codes.
  */
 

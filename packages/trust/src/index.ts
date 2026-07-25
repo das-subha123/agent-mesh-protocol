@@ -1,5 +1,5 @@
 /**
- * `@agentmesh/trust` — ADD Protocol Layer 3: interaction receipts and attestation.
+ * `@add-mesh/trust` — ADD Protocol Layer 3: interaction receipts and attestation.
  *
  * Turns discovery from blind risk into informed selection, by letting agents
  * produce a verifiable record of what actually happened.

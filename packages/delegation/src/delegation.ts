@@ -12,7 +12,7 @@ import {
   type JsonValue,
   type SignedEnvelope,
   type Signer,
-} from '@agentmesh/core';
+} from '@add-mesh/core';
 
 import {
   assertCaveats,

@@ -21,8 +21,8 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python" / "src"))
 
-from agentmesh.core import create_signer, envelope_digest, key_pair_from_secret_key  # noqa: E402
-from agentmesh.manifest import (  # noqa: E402
+from add_mesh.core import create_signer, envelope_digest, key_pair_from_secret_key  # noqa: E402
+from add_mesh.manifest import (  # noqa: E402
     InMemoryManifestRegistry,
     ManifestOrigin,
     issue_manifest,

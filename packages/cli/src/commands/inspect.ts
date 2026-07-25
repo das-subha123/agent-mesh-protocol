@@ -1,5 +1,5 @@
 /**
- * `agent-mesh inspect`.
+ * `add-mesh inspect`.
  *
  * Decodes and verifies any ADD artifact — a delegation token, a chain, an
  * invocation, a manifest, an acknowledgment, or a receipt — and explains what
@@ -12,9 +12,9 @@
  * rather than left for the reader to remember.
  */
 
-import { AddError, envelopeDigest, verifyEnvelope } from '@agentmesh/core';
-import { decodeToken, TOKEN_PREFIX } from '@agentmesh/delegation';
-import { assertManifestPayload } from '@agentmesh/manifest';
+import { AddError, envelopeDigest, verifyEnvelope } from '@add-mesh/core';
+import { decodeToken, TOKEN_PREFIX } from '@add-mesh/delegation';
+import { assertManifestPayload } from '@add-mesh/manifest';
 
 import { fields, heading, jsonBlock, ok, shortDid, shortDigest, style, warn } from '../output.js';
 

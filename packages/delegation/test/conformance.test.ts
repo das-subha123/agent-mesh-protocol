@@ -19,7 +19,7 @@ import {
   keyPairFromSecretKey,
   isAddError,
   type AddError,
-} from '@agentmesh/core';
+} from '@add-mesh/core';
 
 import {
   argumentsDigest,

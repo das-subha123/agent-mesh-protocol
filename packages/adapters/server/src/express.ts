@@ -6,7 +6,7 @@
  * `node:http` without taking a dependency on any of them.
  */
 
-import { AddError, isAddError } from '@agentmesh/core';
+import { AddError, isAddError } from '@add-mesh/core';
 
 import {
   HEADER_ACK,

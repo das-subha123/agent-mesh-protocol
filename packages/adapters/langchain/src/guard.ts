@@ -15,7 +15,7 @@ import {
   generateKeyPair,
   nowSeconds,
   type Signer,
-} from '@agentmesh/core';
+} from '@add-mesh/core';
 import {
   attenuateDelegation,
   budget as budgetCaveat,
@@ -27,14 +27,14 @@ import {
   type Caveat,
   type ConsumptionLedger,
   type DelegationChain,
-} from '@agentmesh/delegation';
+} from '@add-mesh/delegation';
 import {
   issueReceipt,
   responseDigest,
   verifyAck,
   type AttestationLedger,
   type Outcome,
-} from '@agentmesh/trust';
+} from '@add-mesh/trust';
 
 /** Header carrying the delegation chain (ADD-DELEG-00 §6.3). */
 export const HEADER_DELEGATION = 'X-Agent-Delegation';

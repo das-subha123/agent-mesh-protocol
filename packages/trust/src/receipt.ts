@@ -23,8 +23,8 @@ import {
   type JsonValue,
   type SignedEnvelope,
   type Signer,
-} from '@agentmesh/core';
-import { assertAbility, assertResource, isConcreteAbility, isConcreteResource } from '@agentmesh/delegation';
+} from '@add-mesh/core';
+import { assertAbility, assertResource, isConcreteAbility, isConcreteResource } from '@add-mesh/delegation';
 
 /** Envelope type for a provider's acceptance of an invocation. */
 export const ACK_TYPE = 'add/ack';

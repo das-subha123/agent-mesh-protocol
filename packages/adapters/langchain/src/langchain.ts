@@ -9,7 +9,7 @@
  * tools, LangGraph tools, and anything else shaped like them.
  */
 
-import { AddError } from '@agentmesh/core';
+import { AddError } from '@add-mesh/core';
 
 import { guardedCall, type GuardOptions, type GuardedCallResult } from './guard.js';
 import { toolTransport, type ToolLike } from './transport.js';
@@ -44,7 +44,7 @@ export interface WrapAddToolOptions extends Omit<GuardOptions, 'transport'> {
  * to one ability on one resource, the credential is scoped to a fresh key that
  * expires with the call, and every attempt produces a signed receipt. What it
  * cannot enforce alone: whether the *service* honours any of it. That requires
- * the provider to verify — see `agent-mesh dev` for a local one that does.
+ * the provider to verify — see `add-mesh dev` for a local one that does.
  */
 export function wrapAddTool<T extends ToolLike>(tool: T, options: WrapAddToolOptions): T {
   if (typeof tool?.invoke !== 'function') {

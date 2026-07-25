@@ -12,10 +12,10 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync, statSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { createSigner, generateKeyPair, isAddError, verifyEnvelope, type AddError } from '@agentmesh/core';
-import { attenuateDelegation, encodeToken, issueDelegation, issueInvocation } from '@agentmesh/delegation';
-import { issueManifest } from '@agentmesh/manifest';
-import { issueAck, issueReceipt } from '@agentmesh/trust';
+import { createSigner, generateKeyPair, isAddError, verifyEnvelope, type AddError } from '@add-mesh/core';
+import { attenuateDelegation, encodeToken, issueDelegation, issueInvocation } from '@add-mesh/delegation';
+import { issueManifest } from '@add-mesh/manifest';
+import { issueAck, issueReceipt } from '@add-mesh/trust';
 
 import {
   createIdentity,
@@ -33,7 +33,7 @@ import {
 const NOW = 1750000000;
 
 function tempProject(): string {
-  return mkdtempSync(join(tmpdir(), 'agent-mesh-cli-'));
+  return mkdtempSync(join(tmpdir(), 'add-mesh-cli-'));
 }
 
 function expectCode(fn: () => unknown, context: string): string {
@@ -48,7 +48,7 @@ function expectCode(fn: () => unknown, context: string): string {
 
 // ---------------------------------------------------------------------------
 
-describe('agent-mesh identity storage', () => {
+describe('add-mesh identity storage', () => {
   let root: string;
 
   beforeEach(() => {
@@ -85,14 +85,14 @@ describe('agent-mesh identity storage', () => {
   it('git-ignores the state directory', () => {
     createIdentity(root, '2026-07-25T00:00:00.000Z');
     const gitignore = readFileSync(join(root, '.gitignore'), 'utf8');
-    assert.ok(gitignore.includes('.agentmesh/'), 'state directory must be ignored');
+    assert.ok(gitignore.includes('.add-mesh/'), 'state directory must be ignored');
   });
 
   it('does not duplicate an existing gitignore entry', () => {
-    writeFileSync(join(root, '.gitignore'), 'node_modules/\n.agentmesh/\n', 'utf8');
+    writeFileSync(join(root, '.gitignore'), 'node_modules/\n.add-mesh/\n', 'utf8');
     assert.equal(ensureIgnored(root), 'present');
     const contents = readFileSync(join(root, '.gitignore'), 'utf8');
-    assert.equal(contents.match(/\.agentmesh\//g)?.length, 1);
+    assert.equal(contents.match(/\.add-mesh\//g)?.length, 1);
   });
 
   it('preserves an existing gitignore when appending', () => {
@@ -100,7 +100,7 @@ describe('agent-mesh identity storage', () => {
     ensureIgnored(root);
     const contents = readFileSync(join(root, '.gitignore'), 'utf8');
     assert.ok(contents.includes('node_modules/'), 'existing entries must survive');
-    assert.ok(contents.includes('.agentmesh/'));
+    assert.ok(contents.includes('.add-mesh/'));
   });
 
   it('rejects an identity whose stored did does not match its key', () => {
@@ -120,7 +120,7 @@ describe('agent-mesh identity storage', () => {
   });
 });
 
-describe('agent-mesh init', () => {
+describe('add-mesh init', () => {
   it('writes a manifest that actually verifies', async () => {
     const root = tempProject();
     const result = await runInit({
@@ -153,7 +153,7 @@ describe('agent-mesh init', () => {
   });
 });
 
-describe('agent-mesh inspect', () => {
+describe('add-mesh inspect', () => {
   const signer = createSigner(generateKeyPair());
   const holder = createSigner(generateKeyPair());
 
@@ -253,7 +253,7 @@ describe('agent-mesh inspect', () => {
   });
 });
 
-describe('agent-mesh dev daemon', () => {
+describe('add-mesh dev daemon', () => {
   let dev: DevServer;
   let base: string;
 
@@ -422,7 +422,7 @@ describe('agent-mesh dev daemon', () => {
       ttlSeconds: 60,
     });
 
-    const { envelopeDigest } = await import('@agentmesh/core');
+    const { envelopeDigest } = await import('@add-mesh/core');
     const invDigest = envelopeDigest(invocation as never);
     const ack = await issueAck(acme, { inv: invDigest, aud: worker.did });
     const receipt = await issueReceipt(worker, {

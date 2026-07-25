@@ -8,7 +8,7 @@
  * unsound aggregation independently.
  */
 
-import { AddError } from '@agentmesh/core';
+import { AddError } from '@add-mesh/core';
 
 import type { EvidenceGrade } from './grading.js';
 import type { LedgerEntry } from './ledger.js';

@@ -8,7 +8,7 @@
  * seeing the counterparty's.
  */
 
-import { AddError } from '@agentmesh/core';
+import { AddError } from '@add-mesh/core';
 
 import {
   gradeInteraction,

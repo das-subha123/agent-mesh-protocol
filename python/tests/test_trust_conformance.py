@@ -14,8 +14,8 @@ from typing import Any
 
 import pytest
 
-from agentmesh.core import AddError, create_signer, key_pair_from_secret_key
-from agentmesh.trust import (
+from add_mesh.core import AddError, create_signer, key_pair_from_secret_key
+from add_mesh.trust import (
     InMemoryAttestationLedger,
     ScoringPolicy,
     grade_receipt,

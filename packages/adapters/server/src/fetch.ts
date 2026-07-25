@@ -7,7 +7,7 @@
  * without buffering tricks.
  */
 
-import { nowSeconds } from '@agentmesh/core';
+import { nowSeconds } from '@add-mesh/core';
 
 import {
   HEADER_ACK,

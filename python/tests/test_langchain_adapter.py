@@ -12,8 +12,8 @@ from typing import Any
 
 import pytest
 
-from agentmesh.core import AddError, create_signer, envelope_digest, generate_key_pair
-from agentmesh.delegation import (
+from add_mesh.core import AddError, create_signer, envelope_digest, generate_key_pair
+from add_mesh.delegation import (
     InMemoryConsumptionLedger,
     InMemoryNonceStore,
     budget,
@@ -22,8 +22,8 @@ from agentmesh.delegation import (
     issue_delegation,
     verify_invocation,
 )
-from agentmesh.trust import InMemoryAttestationLedger, issue_ack
-from agentmesh.adapters.langchain import (
+from add_mesh.trust import InMemoryAttestationLedger, issue_ack
+from add_mesh.adapters.langchain import (
     HEADER_ACK,
     HEADER_DELEGATION,
     HEADER_INVOCATION,

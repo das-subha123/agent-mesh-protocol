@@ -6,7 +6,7 @@
  * These are the two useful destinations.
  */
 
-import { AddError } from '@agentmesh/core';
+import { AddError } from '@add-mesh/core';
 
 import { HEADER_ACK, HEADER_RECEIPT, type AddTransport, type TransportResponse } from './guard.js';
 

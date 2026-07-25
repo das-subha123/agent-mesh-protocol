@@ -1,5 +1,5 @@
 {
-  "name": "@agentmesh/delegation",
+  "name": "@add-mesh/delegation",
   "version": "0.1.0",
   "description": "ADD Protocol Layer 2: attenuable capability delegation chains and invocation binding",
   "license": "Apache-2.0",
@@ -20,7 +20,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@agentmesh/core": "0.1.0",
+    "@add-mesh/core": "0.1.0",
     "@noble/hashes": "2.2.0"
   }
 }

@@ -1,11 +1,11 @@
 /**
- * `agent-mesh init` and `agent-mesh keygen`.
+ * `add-mesh init` and `add-mesh keygen`.
  *
  * The three-minute path from nothing to a signed, resolvable agent.
  */
 
-import { createSigner, nowSeconds } from '@agentmesh/core';
-import { issueManifest, type ManifestCapability, type ManifestEndpoint } from '@agentmesh/manifest';
+import { createSigner, nowSeconds } from '@add-mesh/core';
+import { issueManifest, type ManifestCapability, type ManifestEndpoint } from '@add-mesh/manifest';
 
 import {
   createIdentity,
@@ -56,7 +56,7 @@ export async function runInit(options: InitOptions): Promise<InitResult> {
 
   const manifest = await issueManifest(createSigner(loaded), {
     name,
-    description: 'Scaffolded by agent-mesh init.',
+    description: 'Scaffolded by add-mesh init.',
     domains: [domain],
     endpoints: [endpoint],
     capabilities: [capability],
@@ -99,8 +99,8 @@ export function renderInit(result: InitResult, options: InitOptions): string {
   lines.push(
     [
       `  ${style.grey('1.')} Serve the manifest at ${style.cyan(`https://${options.domain ?? 'localhost'}/.well-known/agent.json`)}`,
-      `  ${style.grey('2.')} Start the local mesh:  ${style.bold('agent-mesh dev')}`,
-      `  ${style.grey('3.')} Inspect any envelope:  ${style.bold('agent-mesh inspect <token>')}`,
+      `  ${style.grey('2.')} Start the local mesh:  ${style.bold('add-mesh dev')}`,
+      `  ${style.grey('3.')} Inspect any envelope:  ${style.bold('add-mesh inspect <token>')}`,
     ].join('\n'),
   );
 
@@ -134,7 +134,7 @@ export function renderKeygen(result: KeygenResult, revealSecret: boolean): strin
   lines.push(
     revealSecret
       ? warn('Secret printed to stdout — do not do this in a shared terminal or CI log.')
-      : info(`Pass ${style.bold('--reveal')} to print the secret key, or ${style.bold('agent-mesh init')} to store it.`),
+      : info(`Pass ${style.bold('--reveal')} to print the secret key, or ${style.bold('add-mesh init')} to store it.`),
   );
   return lines.join('\n');
 }

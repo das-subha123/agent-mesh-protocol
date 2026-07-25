@@ -7,15 +7,15 @@
  * layers over this.
  */
 
-import { AddError, envelopeDigest, isAddError, nowSeconds, type Signer } from '@agentmesh/core';
+import { AddError, envelopeDigest, isAddError, nowSeconds, type Signer } from '@add-mesh/core';
 import {
   decodeToken,
   encodeToken,
   verifyInvocation,
   type ConsumptionLedger,
   type NonceStore,
-} from '@agentmesh/delegation';
-import { issueAck, issueReceipt, responseDigest, type Outcome } from '@agentmesh/trust';
+} from '@add-mesh/delegation';
+import { issueAck, issueReceipt, responseDigest, type Outcome } from '@add-mesh/trust';
 
 export const HEADER_DELEGATION = 'x-agent-delegation';
 export const HEADER_INVOCATION = 'x-agent-invocation';
@@ -156,7 +156,7 @@ export function problemFor(error: unknown): ProblemDetail {
   const message = error instanceof Error ? error.message.replace(/^\[[^\]]+\]\s*/, '') : String(error);
 
   return {
-    type: `https://agentmesh.dev/problems/${code.toLowerCase().replace(/_/g, '-')}`,
+    type: `urn:add:problem:${code.toLowerCase().replace(/_/g, '-')}`,
     title: code,
     status,
     detail: message,

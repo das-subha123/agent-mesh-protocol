@@ -14,7 +14,7 @@
 
 import assert from 'node:assert/strict';
 
-import { createSigner, envelopeDigest, generateKeyPair } from '@agentmesh/core';
+import { createSigner, envelopeDigest, generateKeyPair } from '@add-mesh/core';
 import {
   InMemoryConsumptionLedger,
   InMemoryNonceStore,
@@ -26,8 +26,8 @@ import {
   maxInvocations,
   verifyChainToken,
   verifyInvocation,
-} from '@agentmesh/delegation';
-import { InMemoryManifestRegistry, issueManifest } from '@agentmesh/manifest';
+} from '@add-mesh/delegation';
+import { InMemoryManifestRegistry, issueManifest } from '@add-mesh/manifest';
 import {
   InMemoryAttestationLedger,
   issueAck,
@@ -35,7 +35,7 @@ import {
   responseDigest,
   scoreSubject,
   weightTrustedIssuers,
-} from '@agentmesh/trust';
+} from '@add-mesh/trust';
 
 // ---------------------------------------------------------------------------
 // Narration helpers

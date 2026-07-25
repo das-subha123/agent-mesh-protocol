@@ -13,7 +13,7 @@ import type { AddressInfo } from 'node:net';
 
 import express from 'express';
 
-import { createSigner, generateKeyPair, envelopeDigest } from '@agentmesh/core';
+import { createSigner, generateKeyPair, envelopeDigest } from '@add-mesh/core';
 import {
   InMemoryConsumptionLedger,
   InMemoryNonceStore,
@@ -23,8 +23,8 @@ import {
   issueDelegation,
   issueInvocation,
   type DelegationChain,
-} from '@agentmesh/delegation';
-import { InMemoryAttestationLedger, verifyAck, verifyReceipt } from '@agentmesh/trust';
+} from '@add-mesh/delegation';
+import { InMemoryAttestationLedger, verifyAck, verifyReceipt } from '@add-mesh/trust';
 
 import {
   HEADER_ACK,
@@ -244,7 +244,7 @@ describe('express middleware over real HTTP', () => {
     assert.equal(verified.payload.outcome, 'success');
 
     // The client files its own account of the same interaction.
-    const { issueReceipt } = await import('@agentmesh/trust');
+    const { issueReceipt } = await import('@add-mesh/trust');
     const clientReceipt = await issueReceipt(client, {
       sub: acme.did,
       inv: envelopeDigest(invocation as never),

@@ -16,7 +16,7 @@ import assert from 'node:assert/strict';
 
 import express from 'express';
 
-import { createSigner, envelopeDigest, generateKeyPair } from '@agentmesh/core';
+import { createSigner, envelopeDigest, generateKeyPair } from '@add-mesh/core';
 import {
   InMemoryConsumptionLedger,
   InMemoryNonceStore,
@@ -24,10 +24,10 @@ import {
   encodeToken,
   issueDelegation,
   issueInvocation,
-} from '@agentmesh/delegation';
-import { InMemoryAttestationLedger, scoreSubject, weightTrustedIssuers } from '@agentmesh/trust';
-import { guardedCall, httpTransport } from '@agentmesh/langchain';
-import { addContext, createAddMiddleware } from '@agentmesh/server';
+} from '@add-mesh/delegation';
+import { InMemoryAttestationLedger, scoreSubject, weightTrustedIssuers } from '@add-mesh/trust';
+import { guardedCall, httpTransport } from '@add-mesh/langchain';
+import { addContext, createAddMiddleware } from '@add-mesh/server';
 
 const colour = process.env.NO_COLOR === undefined && process.stdout.isTTY === true;
 const c = (code, text) => (colour ? `[${code}m${text}[0m` : text);

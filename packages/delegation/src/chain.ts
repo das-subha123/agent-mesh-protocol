@@ -13,7 +13,7 @@ import {
   utf8ToBytes,
   verifyEnvelope,
   type JsonValue,
-} from '@agentmesh/core';
+} from '@add-mesh/core';
 
 import {
   assertCaveats,

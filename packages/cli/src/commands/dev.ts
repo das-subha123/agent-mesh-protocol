@@ -1,5 +1,5 @@
 /**
- * `agent-mesh dev` — a local mesh daemon.
+ * `add-mesh dev` — a local mesh daemon.
  *
  * Runs an in-memory registry, verifier, and attestation ledger over plain
  * `node:http`, so a developer can exercise all four ADD layers without
@@ -13,20 +13,20 @@
 
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 
-import { AddError, isAddError } from '@agentmesh/core';
+import { AddError, isAddError } from '@add-mesh/core';
 import {
   InMemoryConsumptionLedger,
   InMemoryNonceStore,
   verifyChain,
   verifyChainToken,
   verifyInvocation,
-} from '@agentmesh/delegation';
-import { InMemoryManifestRegistry } from '@agentmesh/manifest';
+} from '@add-mesh/delegation';
+import { InMemoryManifestRegistry } from '@add-mesh/manifest';
 import {
   InMemoryAttestationLedger,
   scoreSubject,
   weightTrustedIssuers,
-} from '@agentmesh/trust';
+} from '@add-mesh/trust';
 
 import { shortDid, style } from '../output.js';
 
@@ -236,7 +236,7 @@ export async function startDevServer(options: DevOptions = {}): Promise<DevServe
     'GET /': async () => ({
       status: 200,
       body: {
-        name: 'agent-mesh dev',
+        name: 'add-mesh dev',
         protocol: 'ADD 0.1',
         warning: 'Development daemon. In-memory, loopback-only, not a production registry.',
         routes: Object.keys(routes),
@@ -315,7 +315,7 @@ export async function startDevServer(options: DevOptions = {}): Promise<DevServe
 export function renderDevBanner(server: DevServer): string {
   return [
     '',
-    `  ${style.bold('agent-mesh dev')}  ${style.grey('ADD 0.1 local mesh')}`,
+    `  ${style.bold('add-mesh dev')}  ${style.grey('ADD 0.1 local mesh')}`,
     `  ${style.grey('listening on')} ${style.cyan(server.url)}`,
     '',
     `  ${style.grey('POST')} /registry/manifests    ${style.grey('publish a signed manifest')}`,
