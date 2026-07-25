@@ -23,12 +23,12 @@ jobs:
     name: Verify the release candidate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: pip
@@ -69,14 +69,19 @@ jobs:
       # Required for provenance attestation.
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
 
       # Trusted publishing needs npm 11.5.1+; Node 22 ships npm 10.x.
-      - run: npm install -g npm@latest
+      #
+      # Pinned to the 11 line rather than @latest because npm's engine floor
+      # moves independently of the runner's Node: npm 12 requires Node 22.22+,
+      # so `@latest` on a Node 22.x older than that fails to install at all,
+      # and it would fail here — after verification, mid-release.
+      - run: npm install -g npm@^11
       - run: npm ci
       - run: npm run build
 
@@ -139,8 +144,8 @@ jobs:
       # Required for PyPI Trusted Publishing. No API token is stored.
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
