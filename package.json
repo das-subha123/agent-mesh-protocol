@@ -30,7 +30,9 @@
     "demo:langchain": "npm run build && node examples/langchain/guarded-tool.mjs",
     "demo:closed-loop": "npm run build && node examples/closed-loop/client-and-server.mjs",
     "interop:edge": "npm run build && node scripts/edge-signatures.mjs .interop-edge.json && python scripts/edge-signatures.py check .interop-edge.json",
-    "check:release": "node scripts/check-release.mjs"
+    "check:release": "node scripts/check-release.mjs",
+    "publish:packages": "node scripts/publish-packages.mjs",
+    "publish:dry": "node scripts/publish-packages.mjs --dry-run"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

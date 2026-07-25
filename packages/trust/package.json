@@ -39,6 +39,9 @@
   "publishConfig": {
     "access": "public"
   },
+  "scripts": {
+    "prepublishOnly": "npm --prefix ../.. run build"
+  },
   "dependencies": {
     "@add-mesh/core": "0.1.0",
     "@add-mesh/delegation": "0.1.0",
