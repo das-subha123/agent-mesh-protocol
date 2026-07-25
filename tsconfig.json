@@ -4,6 +4,7 @@
     { "path": "./packages/core" },
     { "path": "./packages/delegation" },
     { "path": "./packages/manifest" },
-    { "path": "./packages/trust" }
+    { "path": "./packages/trust" },
+    { "path": "./packages/cli" }
   ]
 }

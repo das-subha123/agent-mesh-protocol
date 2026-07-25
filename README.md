@@ -70,6 +70,30 @@ vector disagree, that is a specification bug.
 attestation receipt are the same envelope with a different `typ`. Adding a
 message type costs a constant, not a new security review.
 
+## Try it in three minutes
+
+See all four layers complete one real task, then watch the protocol refuse five
+things it should refuse:
+
+```bash
+git clone https://github.com/das-subha123/agent-mesh-protocol
+cd agent-mesh-protocol && npm install
+npm run demo
+```
+
+Scaffold your own agent — an Ed25519 identity and a signed `agent.json`:
+
+```bash
+npx agent-mesh init --name "Invoice Agent" --domain acme.example --ability invoice/read
+npx agent-mesh inspect --file .well-known/agent.json
+npx agent-mesh dev          # local registry, verifier, and ledger on :4000
+```
+
+`inspect` reports what an artifact proves **and what it doesn't** — that a
+delegation chain is a bearer credential until paired with an invocation, that a
+signed manifest's domain claim is unverified until fetched over HTTPS from that
+domain. It exits non-zero on a bad signature, so it works as a CI gate.
+
 ## Quickstart
 
 ### TypeScript
@@ -298,7 +322,9 @@ packages/core/           @agentmesh/core        — identity and envelopes
 packages/delegation/     @agentmesh/delegation  — capability chains
 packages/manifest/       @agentmesh/manifest    — manifests and registries
 packages/trust/          @agentmesh/trust       — receipts and attestation
+packages/cli/            @agentmesh/cli         — agent-mesh command line tool
 python/                  agentmesh              — all layers, one distribution
+examples/end-to-end/     Runnable, asserted walkthrough of all four layers
 scripts/                 Vector generation, crypto validation, interop harness
 ```
 
@@ -310,10 +336,11 @@ reports the specified error code for each negative vector.
 
 ```bash
 npm install
-npm test          # TypeScript conformance suite
+npm test          # TypeScript conformance suite, plus the end-to-end walkthrough
 npm run test:py   # Python conformance suite
 npm run interop   # sign in each language, verify in the other
 npm run validate  # Ed25519 vs RFC 8032 vectors and Node/OpenSSL
+npm run demo      # the walkthrough on its own
 ```
 
 `interop` is the check that matters most: it re-signs each payload with the
