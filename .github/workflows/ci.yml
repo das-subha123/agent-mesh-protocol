@@ -59,6 +59,24 @@ jobs:
         working-directory: python
         run: python -m pytest -q
 
+  crewai:
+    name: CrewAI adapter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      # A separate job because crewai pulls a large dependency tree and pins
+      # versions that would constrain the main matrix. Isolating it keeps the
+      # matrix fast while still actually running these tests rather than
+      # letting importorskip pass them silently.
+      - run: pip install -e "./python[dev,crewai]"
+      - name: CrewAI adapter suite
+        working-directory: python
+        run: python -m pytest -q tests/test_crewai_adapter.py
+
   interop:
     name: Cross-language interop
     runs-on: ubuntu-latest

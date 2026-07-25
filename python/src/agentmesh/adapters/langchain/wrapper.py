@@ -19,7 +19,7 @@ from typing import Any, Callable, TypeVar
 
 from agentmesh.core import AddError
 
-from .guard import GuardOptions, GuardedCallResult, guarded_call
+from ..guard import GuardOptions, GuardedCallResult, guarded_call
 from .transport import tool_transport
 
 T = TypeVar("T")

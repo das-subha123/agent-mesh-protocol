@@ -31,6 +31,9 @@ dev = ["pytest>=8", "langchain-core>=1.0", "starlette>=0.37", "httpx>=0.27"]
 langchain = ["langchain-core>=1.0"]
 # The ASGI middleware imports nothing from Starlette; it is here for tests.
 server = ["starlette>=0.37"]
+# CrewAI is a large dependency tree and is deliberately NOT in `dev`: it runs
+# in its own CI job so the main matrix stays fast and free of its constraints.
+crewai = ["crewai>=1.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agentmesh"]

@@ -349,6 +349,27 @@ guarded = wrap_add_tool(invoice_tool, GuardOptions(
 
 Run it: `npm run demo:langchain`.
 
+CrewAI works the same way, over its own call convention:
+
+```python
+from agentmesh.adapters.crewai import GuardOptions, Budget, wrap_add_tool
+
+guarded = wrap_add_tool(read_invoice_tool, GuardOptions(
+    signer=signer, chain=chain, provider=acme_did,
+    ability="invoice/read",
+    resource=lambda args: f"https://api.acme.example/invoices/{args['id']}",
+    budget=Budget("USD", 40),
+))
+
+guarded.run(id=42)   # called exactly as before
+```
+
+Adding CrewAI required **no protocol change and no change to the guarded-call
+core** — a LangChain tool takes one input object, a CrewAI tool takes keyword
+arguments, and mapping between them is the entire adapter. CrewAI is Python
+only; the `crewai` package on npm is an unmaintained third-party port, not the
+framework.
+
 **Budgets are integer minor units of an ISO 4217 currency.** `$0.05` is
 `{ currency: 'USD', amountMinor: 5 }`. A float is rejected at the boundary, and
 `budgetFromMajor('USD', 0.05)` converts before any envelope exists — binary
@@ -423,7 +444,8 @@ packages/trust/          @agentmesh/trust       — receipts and attestation
 packages/cli/            @agentmesh/cli         — agent-mesh command line tool
 packages/adapters/       @agentmesh/langchain   — client-side framework adapters
                          @agentmesh/server      — provider-side middleware
-python/                  agentmesh              — all layers, one distribution
+python/                  agentmesh              — all layers, plus langchain
+                                                  and crewai adapters
 examples/end-to-end/     Runnable, asserted walkthrough of all four layers
 examples/langchain/      Guarding a real LangChain tool
 examples/closed-loop/    Guarded client calling an enforcing server
