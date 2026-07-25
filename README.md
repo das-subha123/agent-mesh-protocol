@@ -314,6 +314,59 @@ thousand. And a newcomer returns `insufficient-evidence`, not a low score —
 do not prevent Sybil attacks, whitewashing, or collusion. The only real defence
 is the weighting policy above.
 
+## Using it from LangChain
+
+Wrap an existing tool. It stays a LangChain tool — `instanceof` still holds, so
+agent executors accept it unchanged:
+
+```ts
+import { wrapAddTool } from '@agentmesh/langchain';
+
+const guarded = wrapAddTool(invoiceTool, {
+  signer,                        // this agent's identity
+  chain,                         // authority it already holds
+  provider: acme.did,
+  ability: 'invoice/read',
+  resource: (input) => `https://api.acme.example/invoices/${input.id}`,
+  budget: { currency: 'USD', amountMinor: 40 },   // $0.40 — integer minor units
+  ledger,                                          // signed receipt per call
+  enforce: { trustedRoots: [acme.did], consumption },
+});
+
+await guarded.invoke({ id: 42 });   // called exactly as before
+```
+
+```python
+from agentmesh.adapters.langchain import GuardOptions, Budget, wrap_add_tool
+
+guarded = wrap_add_tool(invoice_tool, GuardOptions(
+    signer=signer, chain=chain, provider=acme_did,
+    ability="invoice/read",
+    resource=lambda i: f"https://api.acme.example/invoices/{i['id']}",
+    budget=Budget("USD", 40),
+))
+```
+
+Run it: `npm run demo:langchain`.
+
+**Budgets are integer minor units of an ISO 4217 currency.** `$0.05` is
+`{ currency: 'USD', amountMinor: 5 }`. A float is rejected at the boundary, and
+`budgetFromMajor('USD', 0.05)` converts before any envelope exists — binary
+floating point cannot represent decimal currency exactly, and a signed
+authorization is the last place a rounding discrepancy belongs.
+
+**What the wrapper enforces locally, whatever the service does:** authority
+narrowed to one ability on one concrete resource, spend capped *before* the call
+is made, and a signed receipt for every attempt including the failures.
+
+**What it cannot do alone:** make an indifferent service honour any of it. That
+needs the provider to verify — `agent-mesh dev` is a local one that does. The
+adapter is the client half, and says so rather than implying more.
+
+The adapter imports nothing from LangChain at runtime, so it adds no
+dependencies and does not churn with LangChain releases. It is verified against
+the real `@langchain/core` and `langchain-core` in CI.
+
 ## Repository layout
 
 ```
@@ -324,8 +377,10 @@ packages/delegation/     @agentmesh/delegation  — capability chains
 packages/manifest/       @agentmesh/manifest    — manifests and registries
 packages/trust/          @agentmesh/trust       — receipts and attestation
 packages/cli/            @agentmesh/cli         — agent-mesh command line tool
+packages/adapters/       @agentmesh/langchain   — client-side framework adapters
 python/                  agentmesh              — all layers, one distribution
 examples/end-to-end/     Runnable, asserted walkthrough of all four layers
+examples/langchain/      Guarding a real LangChain tool
 scripts/                 Vector generation, crypto validation, interop harness
 ```
 

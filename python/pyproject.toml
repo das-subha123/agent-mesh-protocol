@@ -23,7 +23,12 @@ classifiers = [
 dependencies = ["cryptography>=42"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+# langchain-core is here, not in dependencies: the adapter imports nothing from
+# LangChain at runtime. It is installed for tests so CI actually exercises the
+# real package — the adapter tests use importorskip, and without this they
+# would skip silently and report green while verifying nothing.
+dev = ["pytest>=8", "langchain-core>=1.0"]
+langchain = ["langchain-core>=1.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agentmesh"]

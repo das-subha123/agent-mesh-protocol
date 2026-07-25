@@ -44,18 +44,45 @@ function collect(directory, matches = []) {
   return matches;
 }
 
-const packagesDir = join(ROOT, 'packages');
-const testFiles = [];
-
-for (const entry of readdirSync(packagesDir, { withFileTypes: true })) {
-  if (!entry.isDirectory()) continue;
-  const distTest = join(packagesDir, entry.name, 'dist', 'test');
+/**
+ * Finds every `<package>/dist/test` directory under `packages/`, at any depth.
+ *
+ * Recursive rather than one level deep so nested groups like
+ * `packages/adapters/<name>` are discovered without this script needing to know
+ * the layout — a new adapter must not be able to go untested by being filed
+ * somewhere the runner does not look.
+ */
+function findTestDirs(directory, found = []) {
+  let entries;
   try {
-    if (statSync(distTest).isDirectory()) collect(distTest, testFiles);
+    entries = readdirSync(directory, { withFileTypes: true });
   } catch {
-    // A package with no tests is fine; the floor check below catches a build
-    // that produced nothing at all.
+    return found;
   }
+
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name === 'node_modules') continue;
+    const path = join(directory, entry.name);
+
+    if (entry.name === 'dist') {
+      const distTest = join(path, 'test');
+      try {
+        if (statSync(distTest).isDirectory()) found.push(distTest);
+      } catch {
+        // A package with no tests is fine; the floor check catches a build that
+        // produced nothing at all.
+      }
+      continue; // Never descend into build output beyond dist/test.
+    }
+
+    findTestDirs(path, found);
+  }
+  return found;
+}
+
+const testFiles = [];
+for (const directory of findTestDirs(join(ROOT, 'packages'))) {
+  collect(directory, testFiles);
 }
 
 testFiles.sort();

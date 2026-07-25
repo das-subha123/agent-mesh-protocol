@@ -2,19 +2,20 @@
   "name": "agent-mesh-protocol",
   "version": "0.0.0",
   "private": true,
-  "description": "ADD Protocol — an open discovery, delegation, and trust overlay for the Agentic Web",
+  "description": "ADD Protocol \u2014 an open discovery, delegation, and trust overlay for the Agentic Web",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "packages/adapters/*"
   ],
   "scripts": {
     "build": "tsc --build",
     "clean": "tsc --build --clean",
-    "test": "npm run build && node scripts/run-tests.mjs && npm run demo",
+    "test": "npm run build && node scripts/run-tests.mjs && npm run demo && npm run demo:langchain",
     "test:py": "cd python && python -m pytest -q",
     "test:all": "npm test && npm run test:py && npm run interop",
     "demo": "npm run build && node examples/end-to-end/walkthrough.mjs",
@@ -25,7 +26,8 @@
     "interop:trust": "npm run build && node scripts/interop-trust.mjs emit .interop-trust-ts.json 60 && python scripts/interop-trust.py check .interop-trust-ts.json && python scripts/interop-trust.py emit .interop-trust-py.json 60 && node scripts/interop-trust.mjs check .interop-trust-py.json",
     "interop:disco": "npm run build && node scripts/interop-disco.mjs emit .interop-disco-ts.json 60 && python scripts/interop-disco.py check .interop-disco-ts.json && python scripts/interop-disco.py emit .interop-disco-py.json 60 && node scripts/interop-disco.mjs check .interop-disco-py.json",
     "interop:core": "npm run build && node scripts/interop.mjs emit .interop-ts.json 150 && python scripts/interop.py check .interop-ts.json && python scripts/interop.py emit .interop-py.json 150 && node scripts/interop.mjs check .interop-py.json",
-    "interop:deleg": "npm run build && node scripts/interop-deleg.mjs emit .interop-deleg-ts.json 60 && python scripts/interop-deleg.py check .interop-deleg-ts.json && python scripts/interop-deleg.py emit .interop-deleg-py.json 60 && node scripts/interop-deleg.mjs check .interop-deleg-py.json"
+    "interop:deleg": "npm run build && node scripts/interop-deleg.mjs emit .interop-deleg-ts.json 60 && python scripts/interop-deleg.py check .interop-deleg-ts.json && python scripts/interop-deleg.py emit .interop-deleg-py.json 60 && node scripts/interop-deleg.mjs check .interop-deleg-py.json",
+    "demo:langchain": "npm run build && node examples/langchain/guarded-tool.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

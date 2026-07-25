@@ -1,0 +1,39 @@
+{
+  "name": "@agentmesh/langchain",
+  "version": "0.1.0",
+  "description": "ADD Protocol client-side adapter: give any LangChain tool a budget cap, bounded authority, and an audit trail",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "!dist/src/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@agentmesh/core": "0.1.0",
+    "@agentmesh/delegation": "0.1.0",
+    "@agentmesh/trust": "0.1.0"
+  },
+  "devDependencies": {
+    "@langchain/core": "^1.2.3",
+    "zod": "^4.4.3"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.3"
+  },
+  "peerDependenciesMeta": {
+    "@langchain/core": {
+      "optional": true
+    }
+  }
+}

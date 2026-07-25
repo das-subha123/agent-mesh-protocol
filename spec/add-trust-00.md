@@ -299,7 +299,24 @@ ADD-CORE provides no replay protection (ADD-CORE-00 §9.1), so without this rule
 an agent could inflate its own record simply by submitting one favourable
 receipt a thousand times. Content addressing makes that free to detect.
 
-### 7.3 One receipt per party per interaction
+### 7.3 Transport binding
+
+For HTTP, an acknowledgment travels in the `X-Agent-Ack` header and a receipt
+in `X-Agent-Receipt`, each serialized as an `add1.` token (ADD-DELEG-00 §6.2).
+A provider that acknowledges at accept time (§3.1) returns `X-Agent-Ack` on the
+response carrying the result, and **MAY** additionally return its own
+`X-Agent-Receipt`.
+
+As with ADD-DELEG-00 §6.3, these are transport bindings and not part of the
+signed data. A verifier **MUST NOT** derive any conclusion from header names,
+ordering, or duplication, and **MUST** evaluate the envelopes they carry
+exactly as it would evaluate envelopes obtained any other way.
+
+Receiving a receipt over a header establishes nothing beyond receiving it. In
+particular a provider-supplied receipt about the client is that provider's own
+claim, and is graded by §6 like any other.
+
+### 7.4 One receipt per party per interaction
 
 A ledger **MUST** reject a second receipt from the same issuer for the same
 invocation, unless it is byte-identical to the first, with
@@ -456,7 +473,7 @@ An implementation conforms to ADD-TRUST-00 if it:
    performing the §6.1 checks.
 3. Nullifies positive weight for disputed pairs (§6.3).
 4. Deduplicates by envelope digest and rejects conflicting same-party receipts
-   (§7.2, §7.3).
+   (§7.2, §7.4).
 5. Requires an explicit issuer weighting policy before producing any score
    (§8.1).
 6. Reproduces every expected value in `test-vectors/trust/`, byte for byte.
