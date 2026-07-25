@@ -1,0 +1,129 @@
+{
+  "vectorSet": "add-disco/domain-binding",
+  "spec": "ADD-DISCO-00",
+  "version": "0.1",
+  "description": "Whether an origin establishes control of a claimed domain. A valid signature NEVER suffices; only HTTPS retrieval from the domain via well-known or DNS does.",
+  "vectors": [
+    {
+      "name": "https well-known retrieval from the claimed domain verifies it",
+      "origin": {
+        "domain": "acme.test",
+        "https": true,
+        "via": "well-known"
+      },
+      "domain": "acme.test",
+      "verified": true
+    },
+    {
+      "name": "a DNS record published under the domain verifies it",
+      "origin": {
+        "domain": "acme.test",
+        "https": true,
+        "via": "dns"
+      },
+      "domain": "acme.test",
+      "verified": true
+    },
+    {
+      "name": "trailing dot and case are normalized before comparison",
+      "origin": {
+        "domain": "ACME.test.",
+        "https": true,
+        "via": "well-known"
+      },
+      "domain": "acme.test",
+      "verified": true
+    },
+    {
+      "name": "no origin verifies nothing: a signature cannot bind a domain",
+      "origin": null,
+      "domain": "acme.test",
+      "verified": false
+    },
+    {
+      "name": "a manifest relayed by a registry proves authorship, not domain control",
+      "origin": {
+        "domain": "acme.test",
+        "https": true,
+        "via": "registry"
+      },
+      "domain": "acme.test",
+      "verified": false
+    },
+    {
+      "name": "a manifest received from a peer proves authorship, not domain control",
+      "origin": {
+        "domain": "acme.test",
+        "https": true,
+        "via": "peer"
+      },
+      "domain": "acme.test",
+      "verified": false
+    },
+    {
+      "name": "plaintext retrieval verifies nothing, because the binding comes from TLS",
+      "origin": {
+        "domain": "acme.test",
+        "https": false,
+        "via": "well-known"
+      },
+      "domain": "acme.test",
+      "verified": false
+    },
+    {
+      "name": "a lookalike domain does not verify the claim",
+      "origin": {
+        "domain": "evil-acme.test",
+        "https": true,
+        "via": "well-known"
+      },
+      "domain": "acme.test",
+      "verified": false
+    },
+    {
+      "name": "a suffixed domain does not verify the claim",
+      "origin": {
+        "domain": "acme.test.attacker.net",
+        "https": true,
+        "via": "well-known"
+      },
+      "domain": "acme.test",
+      "verified": false
+    },
+    {
+      "name": "a subdomain does not verify the parent domain",
+      "origin": {
+        "domain": "www.acme.test",
+        "https": true,
+        "via": "well-known"
+      },
+      "domain": "acme.test",
+      "verified": false
+    }
+  ],
+  "partition": [
+    {
+      "name": "well-known retrieval from acme.test",
+      "origin": {
+        "domain": "acme.test",
+        "https": true,
+        "via": "well-known"
+      },
+      "verifiedDomains": [
+        "acme.test"
+      ],
+      "unverifiedDomains": [
+        "www.acme.test"
+      ]
+    },
+    {
+      "name": "origin unknown",
+      "origin": null,
+      "verifiedDomains": [],
+      "unverifiedDomains": [
+        "acme.test",
+        "www.acme.test"
+      ]
+    }
+  ]
+}

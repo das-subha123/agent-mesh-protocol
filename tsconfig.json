@@ -1,4 +1,8 @@
 {
   "files": [],
-  "references": [{ "path": "./packages/core" }, { "path": "./packages/delegation" }]
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/delegation" },
+    { "path": "./packages/manifest" }
+  ]
 }

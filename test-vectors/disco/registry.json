@@ -1,0 +1,75 @@
+{
+  "vectorSet": "add-disco/registry",
+  "spec": "ADD-DISCO-00",
+  "version": "0.1",
+  "description": "Exact-match registry queries, using the ADD-DELEG matching predicates unchanged.",
+  "vectors": [
+    {
+      "name": "exact ability match",
+      "query": {
+        "ability": "invoice/read",
+        "now": 1750000010
+      },
+      "expectedSubjects": [
+        "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU"
+      ]
+    },
+    {
+      "name": "a wildcard capability matches a concrete request",
+      "query": {
+        "ability": "pdf/parse",
+        "now": 1750000010
+      },
+      "expectedSubjects": [
+        "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU"
+      ]
+    },
+    {
+      "name": "ability plus resource narrows the candidate set",
+      "query": {
+        "ability": "invoice/read",
+        "resource": "https://api.acme.test/invoices/42",
+        "now": 1750000010
+      },
+      "expectedSubjects": [
+        "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU"
+      ]
+    },
+    {
+      "name": "a resource outside the declared pattern matches nothing",
+      "query": {
+        "ability": "invoice/read",
+        "resource": "https://api.acme.test/payroll/1",
+        "now": 1750000010
+      },
+      "expectedSubjects": []
+    },
+    {
+      "name": "an unoffered ability matches nothing",
+      "query": {
+        "ability": "invoice/delete",
+        "now": 1750000010
+      },
+      "expectedSubjects": []
+    },
+    {
+      "name": "a manifest serving every resource matches any resource",
+      "query": {
+        "ability": "ping/send",
+        "resource": "https://anything.test/x",
+        "now": 1750000010
+      },
+      "expectedSubjects": [
+        "did:key:z6MkmSobm3y59JmhZ5eVjwWGTfZLp3eHWygbXAqSjYYJmkqQ"
+      ]
+    },
+    {
+      "name": "expired manifests are never returned",
+      "query": {
+        "ability": "invoice/read",
+        "now": 1750200000
+      },
+      "expectedSubjects": []
+    }
+  ]
+}

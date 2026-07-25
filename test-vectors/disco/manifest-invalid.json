@@ -1,0 +1,623 @@
+{
+  "vectorSet": "add-disco/manifest-invalid",
+  "spec": "ADD-DISCO-00",
+  "version": "0.1",
+  "description": "Manifests a conformant verifier MUST reject, with the error code it MUST report. Verified at now=1750000010.",
+  "verifyAtUnixSeconds": 1750000010,
+  "vectors": [
+    {
+      "name": "not an object",
+      "manifest": "nope",
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "payload modified after signing",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Not Acme",
+          "description": "Reads invoices and parses documents.",
+          "domains": [
+            "acme.test",
+            "www.acme.test"
+          ],
+          "endpoints": [
+            {
+              "id": "a2a-main",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a",
+              "transport": "streamable-http"
+            },
+            {
+              "id": "mcp-tools",
+              "protocol": "mcp",
+              "url": "https://api.acme.test/mcp"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "https://api.acme.test/invoices/*",
+              "endpoint": "a2a-main",
+              "description": "Fetch a single invoice as structured JSON.",
+              "pricing": {
+                "currency": "USD",
+                "amountMinor": 2,
+                "unit": "call"
+              }
+            },
+            {
+              "ability": "pdf/*",
+              "on": "https://api.acme.test/docs/*",
+              "endpoint": "mcp-tools",
+              "tool": "parse_pdf"
+            }
+          ],
+          "delegation": {
+            "required": true,
+            "roots": [
+              "did:key:z6Mkv582NoAokDhCwhAkVEDWSSDFpWZeaMXofCSFjwKm7Vjr"
+            ],
+            "invocationRequired": true
+          },
+          "exp": 1750086400
+        },
+        "sig": "uOA0kB_IZN2B4MnB-v9XzHRTSpqTxa_XprI_4RA4i-1IfwBDG8BQUsdTZ2FPBw9lrmVmUobrWhTdlW20hw1NNCg"
+      },
+      "expectedError": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "envelope is not a manifest",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "uyXOKKH87nPwJN81hwD1Lgo8VHZAJzx3GTuJHUARSji56xFBsBV0vDv3wHJ1V-_hDxWvLxNTm7nA6Sfl9x7NWCA"
+      },
+      "expectedError": "ENVELOPE_TYPE_MISMATCH"
+    },
+    {
+      "name": "subject does not match issuer: a manifest is self-issued",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmSobm3y59JmhZ5eVjwWGTfZLp3eHWygbXAqSjYYJmkqQ",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "uPEex3QDMk09RftegfLBnXepbV6tHj8HwCxbCEXfbFvMRPVyFM3v-r7GTCG8fIUY7BV9ifaapR9h5EAED_4EhBw"
+      },
+      "expectedError": "MANIFEST_SUBJECT_MISMATCH"
+    },
+    {
+      "name": "unknown payload member",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750003600,
+          "superpower": true
+        },
+        "sig": "udWSdtANtRpydH3UOdkzUFJT4tG9lMbvLiM2mvm6t4HrMscSaDTmOm2Ujxi-TMkFEZGBftz3l5EC3-WHgydF6Cg"
+      },
+      "expectedError": "MANIFEST_MALFORMED"
+    },
+    {
+      "name": "no endpoints",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "uaTNZ2pSpZAJietCkncio_mwk_RX6YP-EHxDrW3cpk3DHPgUpKMHaJiR1E6otoUfcKQGPP86w6SMU4RLfJbyjBg"
+      },
+      "expectedError": "MANIFEST_MALFORMED"
+    },
+    {
+      "name": "no capabilities",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [],
+          "exp": 1750003600
+        },
+        "sig": "u75HZmebovouvZJfzUnVTyhXXQ1vuK-2IAZytJzdQB8DtHSbZJtNLS-ZPNHdcjnjjVcwUIhhS54GZt7dHqY_PBA"
+      },
+      "expectedError": "MANIFEST_MALFORMED"
+    },
+    {
+      "name": "duplicate endpoint id",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            },
+            {
+              "id": "a",
+              "protocol": "mcp",
+              "url": "https://api.acme.test/mcp"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "umnynOPlgxYxkqY5NDN8YlOvM09SeKRhqBLqd3Na15RHFg8SwmqyRzVmKBvTw3flEclGftoh6MPng50ZjcT5WAQ"
+      },
+      "expectedError": "MANIFEST_DUPLICATE_ID"
+    },
+    {
+      "name": "capability references an undeclared endpoint",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "missing"
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "uOgll-PrrjwYmUZC1nt9A2AEKeaQrUNlv6iAVQzybVyld5o70QXv855UGY-zXlR3WasEiwVvgb3oE0f4ytiH4Aw"
+      },
+      "expectedError": "MANIFEST_ENDPOINT_UNKNOWN"
+    },
+    {
+      "name": "plaintext endpoint url, which would carry no domain assurance",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "http://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "ulMKpGs8B0YakhU_DxX_STAzeiXAbVWn7qUNPYl-jTkWeG-zEGN8pZBMiWn1sjnjOBA6iNS52vaUf1pSoEO8OCQ"
+      },
+      "expectedError": "MANIFEST_MALFORMED"
+    },
+    {
+      "name": "ability violates the delegation grammar",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read/extra",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "uadLlYf96-6bD68m6Il3WRWXDOB-fuOEvYBlYf3XCKbMNRNV6GsDgnj3obHuH_PLerjCCvmVfGJS1gVllqc_RBg"
+      },
+      "expectedError": "DELEGATION_MALFORMED"
+    },
+    {
+      "name": "malformed domain",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750003600,
+          "domains": [
+            "not a domain"
+          ]
+        },
+        "sig": "uFBBxliuyW5mlDghW0K84VtLrpEpdN6ixSPcWnUzy_CyGISnl4geaK32qt3lUXQwwCgrl7xS9usu9plkoQ4VuBw"
+      },
+      "expectedError": "MANIFEST_MALFORMED"
+    },
+    {
+      "name": "lowercase currency code",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a",
+              "pricing": {
+                "currency": "usd",
+                "amountMinor": 1,
+                "unit": "call"
+              }
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "uOnSLUrT5w0mrt3O0GT8BkrvRcdhi1GYg8y59eE64kH1AbJDA9n-R8xjgREA15oZFOGmPx210IZACiNfOcc2cCw"
+      },
+      "expectedError": "MANIFEST_MALFORMED"
+    },
+    {
+      "name": "missing expiry",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ]
+        },
+        "sig": "u89pGWgzJKM3I0qpVGQOxO4aF6vuUXP5RiU2XpbrowDFeHlHaqlllLmV--sfJDzd4hc3q_0gMUTunKpcM3IjPDA"
+      },
+      "expectedError": "MANIFEST_MALFORMED"
+    },
+    {
+      "name": "expired manifest",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1749992800,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1749996400
+        },
+        "sig": "uFtdnoKFblv_5StouqwuYUukGr0ogFQ_Anq1sWsddML68sXW-zm6l4SNUxalAs9yT7qjoAoGyXYZTXQsrOJclBQ"
+      },
+      "expectedError": "MANIFEST_EXPIRED"
+    },
+    {
+      "name": "manifest is not yet valid",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme",
+          "endpoints": [
+            {
+              "id": "a",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "*",
+              "endpoint": "a"
+            }
+          ],
+          "exp": 1750200000,
+          "nbf": 1750100000
+        },
+        "sig": "u4XTwHKGuphQUcH3sn3CVDWiyp2dcriL0BO3OdQ0sA6CzPIMu85R4TPoj2OGK4cmfxFeWf5aiHaLvJ3VWqq39BA"
+      },
+      "expectedError": "MANIFEST_NOT_YET_VALID"
+    },
+    {
+      "name": "required domain is not established by the origin",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme Invoice Agent",
+          "description": "Reads invoices and parses documents.",
+          "domains": [
+            "acme.test",
+            "www.acme.test"
+          ],
+          "endpoints": [
+            {
+              "id": "a2a-main",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a",
+              "transport": "streamable-http"
+            },
+            {
+              "id": "mcp-tools",
+              "protocol": "mcp",
+              "url": "https://api.acme.test/mcp"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "https://api.acme.test/invoices/*",
+              "endpoint": "a2a-main",
+              "description": "Fetch a single invoice as structured JSON.",
+              "pricing": {
+                "currency": "USD",
+                "amountMinor": 2,
+                "unit": "call"
+              }
+            },
+            {
+              "ability": "pdf/*",
+              "on": "https://api.acme.test/docs/*",
+              "endpoint": "mcp-tools",
+              "tool": "parse_pdf"
+            }
+          ],
+          "delegation": {
+            "required": true,
+            "roots": [
+              "did:key:z6Mkv582NoAokDhCwhAkVEDWSSDFpWZeaMXofCSFjwKm7Vjr"
+            ],
+            "invocationRequired": true
+          },
+          "exp": 1750086400
+        },
+        "sig": "uOA0kB_IZN2B4MnB-v9XzHRTSpqTxa_XprI_4RA4i-1IfwBDG8BQUsdTZ2FPBw9lrmVmUobrWhTdlW20hw1NNCg"
+      },
+      "requireDomain": "acme.test",
+      "origin": {
+        "domain": "acme.test",
+        "https": true,
+        "via": "registry"
+      },
+      "expectedError": "MANIFEST_DOMAIN_UNVERIFIED"
+    },
+    {
+      "name": "required domain with no origin at all",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme Invoice Agent",
+          "description": "Reads invoices and parses documents.",
+          "domains": [
+            "acme.test",
+            "www.acme.test"
+          ],
+          "endpoints": [
+            {
+              "id": "a2a-main",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a",
+              "transport": "streamable-http"
+            },
+            {
+              "id": "mcp-tools",
+              "protocol": "mcp",
+              "url": "https://api.acme.test/mcp"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "https://api.acme.test/invoices/*",
+              "endpoint": "a2a-main",
+              "description": "Fetch a single invoice as structured JSON.",
+              "pricing": {
+                "currency": "USD",
+                "amountMinor": 2,
+                "unit": "call"
+              }
+            },
+            {
+              "ability": "pdf/*",
+              "on": "https://api.acme.test/docs/*",
+              "endpoint": "mcp-tools",
+              "tool": "parse_pdf"
+            }
+          ],
+          "delegation": {
+            "required": true,
+            "roots": [
+              "did:key:z6Mkv582NoAokDhCwhAkVEDWSSDFpWZeaMXofCSFjwKm7Vjr"
+            ],
+            "invocationRequired": true
+          },
+          "exp": 1750086400
+        },
+        "sig": "uOA0kB_IZN2B4MnB-v9XzHRTSpqTxa_XprI_4RA4i-1IfwBDG8BQUsdTZ2FPBw9lrmVmUobrWhTdlW20hw1NNCg"
+      },
+      "requireDomain": "acme.test",
+      "expectedError": "MANIFEST_DOMAIN_UNVERIFIED"
+    }
+  ]
+}

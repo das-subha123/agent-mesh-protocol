@@ -44,7 +44,8 @@ Pre-release. The wire format is versioned `0.1` and may change until `1.0`.
 |---|---|---|---|
 | **Core** — identity, canonicalization, signed envelopes | [ADD-CORE-00](spec/add-core-00.md) | ✅ | ✅ |
 | **Layer 2** — capability delegation & invocation | [ADD-DELEG-00](spec/add-deleg-00.md) | ✅ | ✅ |
-| **Layer 1** — discovery & manifests | planned | — | — |
+| **Layer 1a** — manifests & exact-match discovery | [ADD-DISCO-00](spec/add-disco-00.md) | ✅ | ✅ |
+| **Layer 1b** — semantic ranking | planned | — | — |
 | **Layer 3** — attestation & reputation | planned | — | — |
 
 The core ships first because all three layers reduce to the same two
@@ -179,6 +180,58 @@ await verifyInvocation(invocation, chain, {
 });
 ```
 
+### Publishing and finding agents (Layer 1a)
+
+An agent publishes a signed manifest at `https://<domain>/.well-known/agent.json`:
+
+```ts
+import { issueManifest, resolveManifestFromDomain } from '@agentmesh/manifest';
+
+const manifest = await issueManifest(signer, {
+  name: 'Acme Invoice Agent',
+  domains: ['acme.example'],
+  endpoints: [{ id: 'a2a-main', protocol: 'a2a', url: 'https://api.acme.example/a2a' }],
+  capabilities: [{
+    ability: 'invoice/read',                          // same grammar as delegation
+    on: 'https://api.acme.example/invoices/*',
+    endpoint: 'a2a-main',
+    pricing: { currency: 'USD', amountMinor: 2, unit: 'call' },
+  }],
+  delegation: { required: true, roots: [owner.did], invocationRequired: true },
+  ttlSeconds: 86400,
+});
+```
+
+Capabilities use the **same ability and resource grammar as Layer 2**, so what
+discovery returns is directly what delegation consumes — no translation step:
+
+```ts
+const found = await registry.find({ ability: 'invoice/read' });
+const chain = await attenuateDelegation(mySigner, [myGrant], {
+  aud: found[0].subject,
+  can: ['invoice/read'],
+  on: found[0].capabilities[0].on,
+  ttlSeconds: 60,
+});
+```
+
+**A signature never proves domain control.** Anyone can generate a key and sign
+a manifest claiming `"domains": ["google.com"]` — it will verify perfectly,
+because the signature only attests that the key's holder wrote those bytes.
+Domain control comes from *where the manifest was retrieved*, so verification
+takes the origin as an explicit input and reports claims it cannot establish:
+
+```ts
+const resolved = await resolveManifestFromDomain('acme.example', { fetcher });
+resolved.verifiedDomains;    // ['acme.example']  — retrieved over HTTPS from it
+resolved.unverifiedDomains;  // everything else it claimed
+```
+
+A manifest relayed by a registry or a peer verifies its *authorship* and
+establishes **no** domain at all. Fetching is injected rather than built in, so
+a client inside a private network supplies its own SSRF protections instead of
+inheriting this library's.
+
 ## Repository layout
 
 ```
@@ -186,7 +239,8 @@ spec/                    Normative specifications (RFC-style)
 test-vectors/            Normative cross-language conformance vectors
 packages/core/           @agentmesh/core        — identity and envelopes
 packages/delegation/     @agentmesh/delegation  — capability chains
-python/                  agentmesh              — both layers, one distribution
+packages/manifest/       @agentmesh/manifest    — manifests and registries
+python/                  agentmesh              — all layers, one distribution
 scripts/                 Vector generation, crypto validation, interop harness
 ```
 

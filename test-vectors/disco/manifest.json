@@ -1,0 +1,160 @@
+{
+  "vectorSet": "add-disco/manifest",
+  "spec": "ADD-DISCO-00",
+  "version": "0.1",
+  "description": "Valid manifests and the resolved view each yields.",
+  "identities": {
+    "acme": {
+      "did": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+      "secretKeyHex": "8e7ee7844ee0c7ffab590e1ac7593bca688c686a80e5ca02b7ee6f8b388826bd"
+    },
+    "other": {
+      "did": "did:key:z6MkmSobm3y59JmhZ5eVjwWGTfZLp3eHWygbXAqSjYYJmkqQ",
+      "secretKeyHex": "fbf6d793e13f2dd26db0ee3009ff8ce3a8b36338df5c64a62c9c4b1401579c13"
+    },
+    "owner": {
+      "did": "did:key:z6Mkv582NoAokDhCwhAkVEDWSSDFpWZeaMXofCSFjwKm7Vjr",
+      "secretKeyHex": "9324112533588b621888e45d31c80fc02510647606e61ae759ae7c5a7fc0e875"
+    }
+  },
+  "vectors": [
+    {
+      "name": "full manifest with domains, pricing, and delegation policy",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+          "name": "Acme Invoice Agent",
+          "description": "Reads invoices and parses documents.",
+          "domains": [
+            "acme.test",
+            "www.acme.test"
+          ],
+          "endpoints": [
+            {
+              "id": "a2a-main",
+              "protocol": "a2a",
+              "url": "https://api.acme.test/a2a",
+              "transport": "streamable-http"
+            },
+            {
+              "id": "mcp-tools",
+              "protocol": "mcp",
+              "url": "https://api.acme.test/mcp"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "invoice/read",
+              "on": "https://api.acme.test/invoices/*",
+              "endpoint": "a2a-main",
+              "description": "Fetch a single invoice as structured JSON.",
+              "pricing": {
+                "currency": "USD",
+                "amountMinor": 2,
+                "unit": "call"
+              }
+            },
+            {
+              "ability": "pdf/*",
+              "on": "https://api.acme.test/docs/*",
+              "endpoint": "mcp-tools",
+              "tool": "parse_pdf"
+            }
+          ],
+          "delegation": {
+            "required": true,
+            "roots": [
+              "did:key:z6Mkv582NoAokDhCwhAkVEDWSSDFpWZeaMXofCSFjwKm7Vjr"
+            ],
+            "invocationRequired": true
+          },
+          "exp": 1750086400
+        },
+        "sig": "uOA0kB_IZN2B4MnB-v9XzHRTSpqTxa_XprI_4RA4i-1IfwBDG8BQUsdTZ2FPBw9lrmVmUobrWhTdlW20hw1NNCg"
+      },
+      "origin": {
+        "domain": "acme.test",
+        "https": true,
+        "via": "well-known"
+      },
+      "now": 1750000010,
+      "expected": {
+        "subject": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "endpointIds": [
+          "a2a-main",
+          "mcp-tools"
+        ],
+        "abilities": [
+          "invoice/read",
+          "pdf/*"
+        ],
+        "verifiedDomains": [
+          "acme.test"
+        ],
+        "unverifiedDomains": [
+          "www.acme.test"
+        ],
+        "nbf": 1750000000,
+        "exp": 1750086400,
+        "issuedAt": 1750000000,
+        "delegation": {
+          "required": true,
+          "roots": [
+            "did:key:z6Mkv582NoAokDhCwhAkVEDWSSDFpWZeaMXofCSFjwKm7Vjr"
+          ],
+          "invocationRequired": true
+        }
+      }
+    },
+    {
+      "name": "minimal manifest",
+      "manifest": {
+        "add": "0.1",
+        "typ": "add/manifest",
+        "iss": "did:key:z6MkmSobm3y59JmhZ5eVjwWGTfZLp3eHWygbXAqSjYYJmkqQ",
+        "iat": 1750000000,
+        "payload": {
+          "subject": "did:key:z6MkmSobm3y59JmhZ5eVjwWGTfZLp3eHWygbXAqSjYYJmkqQ",
+          "name": "Minimal Agent",
+          "endpoints": [
+            {
+              "id": "e",
+              "protocol": "http",
+              "url": "https://minimal.test/api"
+            }
+          ],
+          "capabilities": [
+            {
+              "ability": "ping/send",
+              "on": "*",
+              "endpoint": "e"
+            }
+          ],
+          "exp": 1750003600
+        },
+        "sig": "uVZCA7591anvHTF34sVcgsun3R86DxapB1AhgVP0Q3OMowSLvpbzuZg3aheKxxdqUXsKl_QK5oQobgUL4yZ9xDA"
+      },
+      "origin": null,
+      "now": 1750000010,
+      "expected": {
+        "subject": "did:key:z6MkmSobm3y59JmhZ5eVjwWGTfZLp3eHWygbXAqSjYYJmkqQ",
+        "endpointIds": [
+          "e"
+        ],
+        "abilities": [
+          "ping/send"
+        ],
+        "verifiedDomains": [],
+        "unverifiedDomains": [],
+        "nbf": 1750000000,
+        "exp": 1750003600,
+        "issuedAt": 1750000000,
+        "delegation": {}
+      }
+    }
+  ]
+}

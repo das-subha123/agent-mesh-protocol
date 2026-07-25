@@ -1,0 +1,87 @@
+{
+  "vectorSet": "add-disco/resolution",
+  "spec": "ADD-DISCO-00",
+  "version": "0.1",
+  "description": "DNS TXT record parsing and well-known URI construction.",
+  "wellKnown": [
+    {
+      "domain": "acme.test",
+      "url": "https://acme.test/.well-known/agent.json"
+    },
+    {
+      "domain": "ACME.test.",
+      "url": "https://acme.test/.well-known/agent.json"
+    },
+    {
+      "domain": "sub.acme.test",
+      "url": "https://sub.acme.test/.well-known/agent.json"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "empty record",
+      "txt": "",
+      "expectedError": "DNS_RECORD_MALFORMED"
+    },
+    {
+      "name": "missing version",
+      "txt": "did=did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+      "expectedError": "DNS_RECORD_MALFORMED"
+    },
+    {
+      "name": "wrong version",
+      "txt": "v=ADD2; did=did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+      "expectedError": "DNS_RECORD_MALFORMED"
+    },
+    {
+      "name": "missing did",
+      "txt": "v=ADD1",
+      "expectedError": "DNS_RECORD_MALFORMED"
+    },
+    {
+      "name": "field is not key=value",
+      "txt": "v=ADD1; did=did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU; bare",
+      "expectedError": "DNS_RECORD_MALFORMED"
+    },
+    {
+      "name": "plaintext manifest url",
+      "txt": "v=ADD1; did=did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU; manifest=http://acme.test/a.json",
+      "expectedError": "DNS_RECORD_MALFORMED"
+    }
+  ],
+  "vectors": [
+    {
+      "name": "minimal record",
+      "txt": "v=ADD1; did=did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+      "expected": {
+        "v": "ADD1",
+        "did": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU"
+      }
+    },
+    {
+      "name": "record with an explicit manifest url",
+      "txt": "v=ADD1; did=did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU; manifest=https://agents.acme.test/a.json",
+      "expected": {
+        "v": "ADD1",
+        "did": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU",
+        "manifest": "https://agents.acme.test/a.json"
+      }
+    },
+    {
+      "name": "unknown keys are ignored, because a TXT record carries no authority",
+      "txt": "v=ADD1; did=did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU; future=whatever",
+      "expected": {
+        "v": "ADD1",
+        "did": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU"
+      }
+    },
+    {
+      "name": "whitespace around separators is tolerated",
+      "txt": "  v=ADD1 ;  did=did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU  ;  ",
+      "expected": {
+        "v": "ADD1",
+        "did": "did:key:z6MkmcVxpQX9LpZVzHk1X275a1Wa2QkYuxkmva88uaS9bEUU"
+      }
+    }
+  ]
+}

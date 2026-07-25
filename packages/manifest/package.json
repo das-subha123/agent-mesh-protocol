@@ -1,0 +1,26 @@
+{
+  "name": "@agentmesh/manifest",
+  "version": "0.1.0",
+  "description": "ADD Protocol Layer 1 (Phase A): signed agent manifests, well-known/DNS resolution, and exact-match registries",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "!dist/src/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@agentmesh/core": "0.1.0",
+    "@agentmesh/delegation": "0.1.0"
+  }
+}
