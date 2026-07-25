@@ -70,21 +70,28 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
-          cache: npm
           registry-url: 'https://registry.npmjs.org'
 
+      # Trusted publishing needs npm 11.5.1+; Node 22 ships npm 10.x.
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npm run build
 
       # Dependency order matters: a consumer installing @add-mesh/delegation the
       # instant it appears must find the @add-mesh/core it depends on already
       # there.
+      # No NPM_TOKEN. Authentication is OIDC trusted publishing, which npm
+      # resolves automatically from the id-token permission above. npm is
+      # retiring 2FA-bypass token publishing in January 2027, so a stored token
+      # would be a dead end.
+      #
+      # Requires a Trusted Publisher configured on npmjs.com for EACH package,
+      # which can only be done after that package exists — so the very first
+      # publish of each one has to be manual (see `npm run publish:packages`).
       - name: Publish packages in dependency order
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
           for dir in \
