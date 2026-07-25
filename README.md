@@ -484,9 +484,10 @@ other than its author.
 
 ## Contributing
 
-The specification is the primary artifact; code follows it. Changes that alter
-the wire format need a spec change, new test vectors, and both implementations
-updated in the same pull request.
+See [CONTRIBUTING.md](CONTRIBUTING.md). The short version: the specification is
+the primary artifact, test vectors are generated rather than hand-edited, and a
+change to the wire format needs the spec, the vectors, and **both**
+implementations in the same pull request.
 
 ## License
 

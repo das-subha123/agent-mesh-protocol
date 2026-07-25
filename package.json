@@ -29,7 +29,8 @@
     "interop:deleg": "npm run build && node scripts/interop-deleg.mjs emit .interop-deleg-ts.json 60 && python scripts/interop-deleg.py check .interop-deleg-ts.json && python scripts/interop-deleg.py emit .interop-deleg-py.json 60 && node scripts/interop-deleg.mjs check .interop-deleg-py.json",
     "demo:langchain": "npm run build && node examples/langchain/guarded-tool.mjs",
     "demo:closed-loop": "npm run build && node examples/closed-loop/client-and-server.mjs",
-    "interop:edge": "npm run build && node scripts/edge-signatures.mjs .interop-edge.json && python scripts/edge-signatures.py check .interop-edge.json"
+    "interop:edge": "npm run build && node scripts/edge-signatures.mjs .interop-edge.json && python scripts/edge-signatures.py check .interop-edge.json",
+    "check:release": "node scripts/check-release.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

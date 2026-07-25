@@ -1,0 +1,135 @@
+name: Release
+
+# Publishing is the one irreversible operation here: npm and PyPI both refuse to
+# re-publish a version, even after an unpublish. Everything below is arranged so
+# that nothing is published until the full suite has passed on the exact commit
+# being released.
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and verify without publishing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify the release candidate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - run: npm ci
+      - run: pip install -e "./python[dev]"
+
+      # A tag naming one version while the packages carry another cannot be
+      # taken back once published, so it is checked before anything is built.
+      - name: Versions agree with the tag
+        run: node scripts/check-release.mjs "${{ github.ref_name }}"
+
+      - name: Full TypeScript suite and examples
+        run: npm test
+      - name: Full Python suite
+        working-directory: python
+        run: python -m pytest -q
+      - name: Cross-language interop
+        run: npm run interop
+
+      # A generator that no longer reproduces the committed vectors means the
+      # wire format moved. That must never ship unnoticed.
+      - name: Test vectors are reproducible
+        run: |
+          npm run vectors
+          git diff --exit-code -- test-vectors/ \
+            || { echo "committed test vectors do not match their generators"; exit 1; }
+
+  npm:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    needs: verify
+    if: github.event_name == 'push'
+    # Configure this environment with a required reviewer to gate publishing.
+    environment: release
+    permissions:
+      contents: read
+      # Required for provenance attestation.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+      - run: npm run build
+
+      # Dependency order matters: a consumer installing @add-mesh/delegation the
+      # instant it appears must find the @add-mesh/core it depends on already
+      # there.
+      - name: Publish packages in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          for dir in \
+            packages/core \
+            packages/delegation \
+            packages/manifest \
+            packages/trust \
+            packages/adapters/langchain \
+            packages/adapters/server \
+            packages/cli
+          do
+            name=$(node -p "require('./$dir/package.json').name")
+            echo "::group::publishing $name"
+            # --provenance links the artifact to this workflow run and commit.
+            # --access public is also declared in each manifest; passing it here
+            # too means a manifest regression cannot silently publish private.
+            npm publish --workspace "$name" --access public --provenance
+            echo "::endgroup::"
+          done
+
+  pypi:
+    name: Publish to PyPI
+    runs-on: ubuntu-latest
+    needs: verify
+    if: github.event_name == 'push'
+    environment: release
+    permissions:
+      contents: read
+      # Required for PyPI Trusted Publishing. No API token is stored.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install build twine
+      - name: Build sdist and wheel
+        working-directory: python
+        run: python -m build
+      - name: Validate metadata
+        working-directory: python
+        run: twine check dist/*
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/
