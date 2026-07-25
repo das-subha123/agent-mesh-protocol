@@ -31,7 +31,7 @@
  * refuses it, and only then is a fresh one requested.
  */
 
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,27 +51,57 @@ const ORDER = [
   'packages/cli',
 ];
 
-/**
- * Run a command, echoing its output, and hand back the status and combined
- * text. The text is what lets us tell an expired one-time password apart from
- * a genuine failure — a distinction worth making, because retrying the first
- * is routine and retrying the second would be reckless.
- */
-function run(command, args, { capture = false } = {}) {
-  // Only npm needs a shell on Windows (it is npm.cmd). Running node through a
-  // shell breaks, because its path contains a space: C:\Program Files\nodejs.
-  const needsShell = process.platform === 'win32' && command === 'npm';
+// Only npm needs a shell on Windows (it is npm.cmd). Running node through a
+// shell breaks, because its path contains a space: C:\Program Files\nodejs.
+const shellFor = (command) => process.platform === 'win32' && command === 'npm';
+
+/** Run a command to completion, inheriting the terminal. */
+function runSimple(command, args) {
   const result = spawnSync(command, args, {
     cwd: ROOT,
-    shell: needsShell,
-    encoding: 'utf8',
-    stdio: capture ? ['inherit', 'pipe', 'pipe'] : 'inherit',
+    shell: shellFor(command),
+    stdio: 'inherit',
   });
+  return result.status ?? 1;
+}
 
-  const output = capture ? `${result.stdout ?? ''}${result.stderr ?? ''}` : '';
-  if (capture && output) process.stdout.write(output);
+/**
+ * Run a command, forwarding its output to the terminal as it arrives while
+ * also keeping a copy.
+ *
+ * Both halves matter. The copy is what lets us tell an expired one-time
+ * password apart from a genuine failure — worth distinguishing, because
+ * retrying the first is routine and retrying the second would be reckless.
+ * The live forwarding matters because a security key sends npm through a
+ * browser, and it prints a URL and then waits: buffered until exit, that
+ * prompt would never appear and the run would look like a hang.
+ *
+ * stdin stays inherited throughout, so any prompt npm raises still reaches
+ * the keyboard.
+ */
+function run(command, args) {
+  return new Promise((resolve) => {
+    const child = spawn(command, args, {
+      cwd: ROOT,
+      shell: shellFor(command),
+      stdio: ['inherit', 'pipe', 'pipe'],
+    });
 
-  return { status: result.status ?? 1, output };
+    let output = '';
+    for (const [stream, sink] of [
+      [child.stdout, process.stdout],
+      [child.stderr, process.stderr],
+    ]) {
+      stream.setEncoding('utf8');
+      stream.on('data', (chunk) => {
+        output += chunk;
+        sink.write(chunk);
+      });
+    }
+
+    child.on('error', (error) => resolve({ status: 1, output: `${output}${error.message}` }));
+    child.on('close', (code) => resolve({ status: code ?? 1, output }));
+  });
 }
 
 function fail(message) {
@@ -98,7 +128,11 @@ async function askForOneTimePassword(packageName) {
   try {
     for (;;) {
       const answer = (
-        await rl.question(`\n  authenticator code for ${packageName}: `)
+        await rl.question(
+          `\n  authenticator code for ${packageName}` +
+            `\n  (blank to stop — if your 2FA is a security key rather than an app,` +
+            `\n   there is no code to type and npm must do this through a browser): `,
+        )
       ).trim();
       if (/^\d{6,8}$/.test(answer)) return answer;
       if (answer === '') fail('No code entered. Nothing further was published.');
@@ -112,7 +146,7 @@ async function askForOneTimePassword(packageName) {
 console.log(dryRun ? 'Rehearsing publish (nothing will be sent)\n' : 'Publishing to npm\n');
 
 // Versions must agree before anything is sent; a publish cannot be undone.
-if (run(process.execPath, ['scripts/check-release.mjs']).status !== 0) {
+if (runSimple(process.execPath, ['scripts/check-release.mjs']) !== 0) {
   fail('release check failed; nothing was published');
 }
 console.log('');
@@ -136,7 +170,7 @@ for (const dir of ORDER) {
     if (dryRun) args.push('--dry-run');
     else if (otp) args.push(`--otp=${otp}`);
 
-    const { status, output } = run('npm', args, { capture: !dryRun });
+    const { status, output } = await run('npm', args);
     if (status === 0) break;
 
     if (/EPUBLISHCONFLICT|cannot publish over/i.test(output)) {
