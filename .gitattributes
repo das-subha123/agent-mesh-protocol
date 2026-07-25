@@ -1,0 +1,11 @@
+# Normalize to LF in the repository for every text file.
+# Test vectors are normative artifacts and specifications are hashed by
+# reviewers; platform-dependent line endings would make them non-reproducible.
+* text=auto eol=lf
+
+test-vectors/**/*.json text eol=lf
+spec/**/*.md          text eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary

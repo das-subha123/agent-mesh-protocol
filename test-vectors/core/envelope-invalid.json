@@ -1,0 +1,330 @@
+{
+  "vectorSet": "add-core/envelope-invalid",
+  "spec": "ADD-CORE-00",
+  "version": "0.1",
+  "description": "Envelopes a conformant verifier MUST reject, with the error code it MUST report. Verified with now=1750000100.",
+  "verifyAtUnixSeconds": 1750000100,
+  "vectors": [
+    {
+      "name": "not an object",
+      "envelope": "hello",
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "array instead of object",
+      "envelope": [],
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "missing sig",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        }
+      },
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "missing payload",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "empty typ",
+      "envelope": {
+        "add": "0.1",
+        "typ": "",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "iat is a string",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": "1750000000",
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "iat is negative",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": -1,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "iat is fractional",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000.5,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "unknown top-level field is unauthenticated and MUST be rejected (§5.3)",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA",
+        "extra": "unsigned data"
+      },
+      "expectedError": "ENVELOPE_MALFORMED"
+    },
+    {
+      "name": "unsupported protocol version",
+      "envelope": {
+        "add": "0.2",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "ENVELOPE_VERSION_UNSUPPORTED"
+    },
+    {
+      "name": "signature does not verify (one bit flipped)",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umXSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "payload modified after signing",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkAttacker"
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "iat modified after signing",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000001,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "signature is not multibase",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "!!!"
+      },
+      "expectedError": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "signature is the wrong length",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "uAAAA"
+      },
+      "expectedError": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "issuer is a different DID than the signing key",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:key:z6MkiaMbhXHNA4eJVCCj8dbzKzTgYDKf6crKgHVHid1F1WCT",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "issuer uses an unsupported DID method",
+      "envelope": {
+        "add": "0.1",
+        "typ": "add/delegation",
+        "iss": "did:web:example.com",
+        "iat": 1750000000,
+        "payload": {
+          "aud": "did:key:z6MkExample",
+          "caveats": [
+            {
+              "maxSpendUsd": 5
+            },
+            {
+              "ttl": 1200
+            }
+          ]
+        },
+        "sig": "umHSA90y2NxizKZiEa00MZLGz21FboNk-oBREkI12VHytm9-Ezq5y0-alku3b-0yc7V1sjsUKKa8AqEtnKMyMDA"
+      },
+      "expectedError": "DID_UNSUPPORTED_METHOD"
+    }
+  ]
+}

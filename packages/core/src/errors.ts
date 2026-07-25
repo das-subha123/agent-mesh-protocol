@@ -1,0 +1,40 @@
+/**
+ * Error taxonomy for the ADD Protocol.
+ *
+ * Every failure surfaced by a conformant implementation carries a stable
+ * machine-readable `code`, so peers can react programmatically instead of
+ * pattern-matching on human-readable strings.
+ */
+
+export type AddErrorCode =
+  // Encoding / wire format
+  | 'ENCODING_INVALID'
+  | 'CANONICALIZATION_FAILED'
+  // Identity
+  | 'DID_UNSUPPORTED_METHOD'
+  | 'DID_MALFORMED'
+  | 'KEY_INVALID'
+  // Envelope
+  | 'ENVELOPE_MALFORMED'
+  | 'ENVELOPE_VERSION_UNSUPPORTED'
+  | 'ENVELOPE_TYPE_MISMATCH'
+  | 'SIGNATURE_INVALID'
+  | 'ISSUER_MISMATCH'
+  | 'CLOCK_SKEW';
+
+export class AddError extends Error {
+  readonly code: AddErrorCode;
+  readonly details: Readonly<Record<string, unknown>>;
+
+  constructor(code: AddErrorCode, message: string, details: Record<string, unknown> = {}) {
+    super(`[${code}] ${message}`);
+    this.name = 'AddError';
+    this.code = code;
+    this.details = Object.freeze({ ...details });
+  }
+}
+
+/** Narrowing helper for callers that catch broadly. */
+export function isAddError(value: unknown): value is AddError {
+  return value instanceof AddError;
+}

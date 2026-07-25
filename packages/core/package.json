@@ -1,0 +1,26 @@
+{
+  "name": "@agentmesh/core",
+  "version": "0.1.0",
+  "description": "ADD Protocol core primitives: Ed25519 identity, did:key, JCS canonicalization, and signed envelopes",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "!dist/src/**/*.test.*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@noble/ed25519": "3.1.0",
+    "@noble/hashes": "2.2.0"
+  }
+}

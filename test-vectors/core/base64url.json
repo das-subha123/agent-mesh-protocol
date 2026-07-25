@@ -1,0 +1,63 @@
+{
+  "vectorSet": "add-core/base64url",
+  "spec": "ADD-CORE-00",
+  "version": "0.1",
+  "description": "Unpadded base64url (RFC 4648 §5). Encoders MUST NOT emit \"=\" padding.",
+  "vectors": [
+    {
+      "name": "empty",
+      "hex": "",
+      "encoded": ""
+    },
+    {
+      "name": "one byte (2 chars, no padding)",
+      "hex": "66",
+      "encoded": "Zg"
+    },
+    {
+      "name": "two bytes (3 chars, no padding)",
+      "hex": "666f",
+      "encoded": "Zm8"
+    },
+    {
+      "name": "three bytes (exact group)",
+      "hex": "666f6f",
+      "encoded": "Zm9v"
+    },
+    {
+      "name": "four bytes",
+      "hex": "666f6f62",
+      "encoded": "Zm9vYg"
+    },
+    {
+      "name": "five bytes",
+      "hex": "666f6f6261",
+      "encoded": "Zm9vYmE"
+    },
+    {
+      "name": "six bytes",
+      "hex": "666f6f626172",
+      "encoded": "Zm9vYmFy"
+    },
+    {
+      "name": "URL-safe alphabet: - replaces + at 62",
+      "hex": "fb",
+      "encoded": "-w"
+    },
+    {
+      "name": "URL-safe alphabet: _ replaces / at 63",
+      "hex": "ff",
+      "encoded": "_w"
+    },
+    {
+      "name": "both URL-safe chars in one group",
+      "hex": "fbff",
+      "encoded": "-_8"
+    },
+    {
+      "name": "all zero bytes",
+      "hex": "000000",
+      "encoded": "AAAA"
+    }
+  ]
+}

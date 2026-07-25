@@ -1,0 +1,53 @@
+{
+  "vectorSet": "add-core/base58btc",
+  "spec": "ADD-CORE-00",
+  "version": "0.1",
+  "description": "base58btc encoding used by did:key. Encode hex -> encoded; decode is the inverse.",
+  "vectors": [
+    {
+      "name": "empty",
+      "hex": "",
+      "encoded": ""
+    },
+    {
+      "name": "single zero byte maps to one \"1\"",
+      "hex": "00",
+      "encoded": "1"
+    },
+    {
+      "name": "three zero bytes map to three \"1\"s",
+      "hex": "000000",
+      "encoded": "111"
+    },
+    {
+      "name": "single 0x01",
+      "hex": "01",
+      "encoded": "2"
+    },
+    {
+      "name": "value 57 is the last single digit",
+      "hex": "39",
+      "encoded": "z"
+    },
+    {
+      "name": "value 58 rolls over",
+      "hex": "3a",
+      "encoded": "21"
+    },
+    {
+      "name": "leading zero preserved before payload",
+      "hex": "0001",
+      "encoded": "12"
+    },
+    {
+      "name": "ASCII \"Hello World!\"",
+      "hex": "48656c6c6f20576f726c6421",
+      "encoded": "2NEpo7TZRRrLZSi2U"
+    },
+    {
+      "name": "all-zero 8 bytes",
+      "hex": "0000000000000000",
+      "encoded": "11111111"
+    }
+  ]
+}

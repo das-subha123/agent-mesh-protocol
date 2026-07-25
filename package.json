@@ -1,0 +1,29 @@
+{
+  "name": "agent-mesh-protocol",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ADD Protocol — an open discovery, delegation, and trust overlay for the Agentic Web",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "tsc --build --clean",
+    "test": "npm run build && node --test \"packages/*/dist/test/**/*.test.js\"",
+    "test:py": "cd python && python -m pytest -q",
+    "test:all": "npm test && npm run test:py && npm run interop",
+    "typecheck": "tsc --build --dry",
+    "validate": "npm run build && node scripts/validate-crypto.mjs",
+    "vectors": "npm run build && node scripts/generate-vectors.mjs",
+    "interop": "npm run build && node scripts/interop.mjs emit .interop-ts.json 150 && python scripts/interop.py check .interop-ts.json && python scripts/interop.py emit .interop-py.json 150 && node scripts/interop.mjs check .interop-py.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
